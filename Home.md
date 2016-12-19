@@ -32,3 +32,25 @@ Mars 是一个结合移动 App 所设计的基于 socket 层的解决方案，�
 
 如果你想一次学习，多个平台使用，Mars 是一个比较好的选择，如果你面对的用户是移动网络下的用户，Mars 更是一个比较好的选择。但如果你**只是想使用完整的 HTTP 协议**，Mars暂时可能不适合你。
 
+#### 如何使用 Mars
+***********
+在使用之前请务必先仔细阅读以下文档：
+
+
+为了方便大家更容易的接入Mars 或讨论相关技术，大家可加入 QQ 交流群 。为了方便大家交流，入群请注明姓名与公司等信息。
+
+####更多文章
+
+**********
+Android微信智能心跳方案：http://mp.weixin.qq.com/s/ghnmC8709DvnhieQhkLJpA
+微信Mars — 移动互联网下的高质量网络连接探索（小蛮腰科技大会PPT）:http://ppt.geekbang.org/slide/show/630
+
+微信终端跨平台组件 Mars 系列（一） - 高性能日志模块 xlog:http://mp.weixin.qq.com/s/cnhuEodJGIbdodh0IxNeXQ
+
+
+微信 Mars：客户端跨平台组件的开发经验:http://mp.weixin.qq.com/s/obfHNHYXDZDMGrZd-TpRGA
+
+
+微信终端跨平台组件 Mars 系列 (二) - 信令传输超时设计:http://mp.weixin.qq.com/s/PnICVDyVuMSyvpvTrdEpSQ
+
+微信客户端怎样应对弱网络（GMCC会议PPT）:http://ppt.geekbang.org/slide/show/203
