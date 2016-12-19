@@ -11,23 +11,14 @@ Mars 是微信官方的终端基础组件, 是一个业务性无关,平台性无
 ####为什么使用 Mars
 
 ||Mars|AFNtworking|Retrofit|OkHttp|
-
 |--|--|--|--|--|
-
 |跨平台|yes|no|no|no|
-
 |实现语言|C++|Objective-C|Java|Java|
-
 |具体实现|基于 socket|基于 HTTP|基于 HTTP|基于 HTTP|
-
 |支持完整的 HTTP|no|yes|yes|yes|
-
 |支持长连|yes|no|no|no|
-
 |日志|yes|no|no|no|
-
 |DNS 扩展|yes|no|no|no|
-
 |结合移动 App做设计|yes|no|no|no|
 
 #####总的来说：
