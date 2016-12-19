@@ -9,8 +9,7 @@ Mars 是微信官方的终端基础组件, 是一个业务性无关,平台性无
 3. stn 可以独立使用的信令分发网路组件
 
 ####为什么使用 Mars
-
-||Mars|AFNtworking|Retrofit|OkHttp|
+|123|Mars|AFNtworking|Retrofit|OkHttp|
 |--|--|--|--|--|
 |跨平台|yes|no|no|no|
 |实现语言|C++|Objective-C|Java|Java|
