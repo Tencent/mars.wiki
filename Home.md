@@ -44,6 +44,7 @@ Mars 是一个结合移动 App 所设计的基于 socket 层的解决方案，�
 
 Android微信智能心跳方案：  
 http://mp.weixin.qq.com/s/ghnmC8709DvnhieQhkLJpA
+
 微信Mars — 移动互联网下的高质量网络连接探索（小蛮腰科技大会PPT）:  
 http://ppt.geekbang.org/slide/show/630
 
