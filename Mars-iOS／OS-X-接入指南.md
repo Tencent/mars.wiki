@@ -141,7 +141,7 @@ github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 * master 分支；最近一次 release 的稳定代码，我们在 master 分支打 tag，所有 master 上的代码都应是经过微信全量验证过;
 * dev 分支；开发分支，这里会包含下一个版本的代码，我们只能给 dev 分支提 pr 以及验证部分已经修复的 issue;
 
-关于 Mars 分支管理、issue 以及 pr 规范，请阅读 Mars Contributing Guide。
+关于 Mars 分支管理、issue 以及 pr 规范，请阅读 [Mars Contributing Guide](https://github.com/Tencent/mars/blob/master/CONTRIBUTING.md)。
 
 选好一个需要调试的分支后，Mars 源码调试就很简单了，这里以 iOS 调试为例，OS X 几乎方式一样。在调试之前建议先按照上述步骤中的[链接](#linker)(因为编译的时候需要这一步的头文件)部分编译通过。文字描述如下：
 
