@@ -1,0 +1,47 @@
+Mars 自定义扩展      
+====================================
+目前 Mars 支持自定义 xlog 的加密部分和长短连协议加解包部分。需要强调的是想要自定义这些扩展，需要在本地编译 Mars 才可以，编译方法见 [Mars Android 接入指南](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E6%9C%AC%E5%9C%B0%E7%BC%96%E8%AF%91) 和 [Mars iOS/OS X 接入指南](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97) 中的编译部分。切记，在自定义实现时，**可以增加函数，但是不能删除头文件中已有的函数，也不能修改头文件中的函数原型。**
+
+##自定义 xlog 加密
+xlog 的具体实现可以参考[微信终端跨平台组件 Mars 系列（一） - 高性能日志模块 xlog] 
+(http://mp.weixin.qq.com/s/cnhuEodJGIbdodh0IxNeXQ)
+
+在自定义日志加密算法前，先来了解一下日志的结构：
+
+>|magic start(char)|seq(uint16\_t)|begin hour(char)|end hour(char)|length(uint32_t)|crypt key(uint32\_t)|**log**|magic end(char)|
+
+以上结构为一个日志结构体，在 Xlog.AppednerModeSync (同步模式)下，每写一行日志都会组装成一个日志结构体写入到日志文件中。在 Xlog.AppednerModeAsync (异步模式)下，mmap 中的数据是是一个日志结构体，每当往 mmap 中写入一行日志数据时，同时会修改结构体中的 length 的值。
+
+所以结构体中有四部分是不能去除的：magic start、length、log、magic end。其他部分可以根据需要增减。
+
+日志默认是不加密的。如果你只是想更改加密算法的话，只需要修改两个函数：
+
+```cpp
+void CryptSyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);
+void CryptAsyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);
+```
+
+
+##自定义长连加解包
+长连的加包是在 Req2Buf 之后进行的，也即长连的 body 是 Req2Buf 得到的数据，长连的头部是加包上去的。加解包自定义实现可以在这两个函数中进行实现：
+
+```cpp
+void longlink_pack(uint32_t _cmdid, uint32_t _seq, const void* _raw, size_t _raw_len, AutoBuffer& _packed);
+int  longlink_unpack(const AutoBuffer& _packed, uint32_t& _cmdid, uint32_t& _seq, size_t& _package_len, AutoBuffer& _body);
+```
+同时这里还可以针对心跳包(noop)进行自定义，默认的心跳包是只有一个长连接头部，没有 body 部分。
+
+```cpp
+uint32_t longlink_noop_cmdid();
+uint32_t longlink_noop_resp_cmdid();
+void longlink_noop_req_body(AutoBuffer& _body);
+void longlink_noop_resp_body(AutoBuffer& _body);
+```
+
+
+##自定义短连加解包
+和长连一样，短连的加包也是在 Req2Buf 之后进行的，也即短连的 body 是 Req2Buf 得到的数据，短连的头部是加包上去的。即使修改短连的加包逻辑也请只在 HTTP 协议基础上增减字段，建议不要改为其他协议，因为本身短连就是为了弥补长连私有协议的请求可能被中间设备丢掉而做的。
+
+```cpp
+void shortlink_pack(const std::string& _url, const std::map<std::string, std::string>& _headers, const AutoBuffer& _body, AutoBuffer& _out_buff);
+```
