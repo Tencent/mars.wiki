@@ -110,7 +110,7 @@ appender_close();
     mars::stn::MakesureLonglinkConnected();
 }
 ```
-初始化顺序不一定要严格遵守上述代码的顺序，但在初始化时首先要调用 setCallBack 接口(callback 文件的编写可以参考 demo )，最后再调用 makesureLongLinkConnect，中间顺序可以随意更改。
+初始化顺序不一定要严格遵守上述代码的顺序，但在初始化时首先要调用 setCallBack 接口(callback 文件的编写可以参考 demo )，最后再调用 onForeground 和 makesureLongLinkConnect，中间顺序可以随意更改。**注意：STN 默认是后台，所以初始化 STN 后需要主动调用一次**```BaseEvent.onForeground(true)```
 
 在程序退出时或需要释放 stn 时调用：
 
@@ -120,7 +120,7 @@ appender_close();
 }
 ```
 
-当发生前后台切换时(**注意：STN 默认是后台，所以初始化 STN 后需要主动调用一次**```BaseEvent.onForeground(true)```)调用：
+当发生前后台切换时调用：
 
 ```objc
 - (void)reportEvent_OnForeground:(BOOL)isForeground {
