@@ -59,7 +59,7 @@ Enter menu:
 
 
 
-进入 mars\_android\_sdk 目录，[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)后执行```ndk_build -B -j```编译出来最终 libs。
+进入 mars\_android\_sdk 目录，[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)后执行```ndk-build -B -j```编译出来最终 libs。
 
 
 把 mars\_android\_sdk/src 目录下的 Java 文件以及 libs/ 复制到你的项目中：
@@ -139,8 +139,10 @@ StnLogic.setLonglinkSvrAddr(profile.longLinkHost(), profile.longLinkPorts());
 StnLogic.setShortlinkSvrAddr(profile.shortLinkPort());
 StnLogic.setClientVersion(profile.productID());
 Mars.onCreate(true);
+BaseEvent.onForeground(true);
 
 StnLogic.makesureLongLinkConnected();
+
 
 ```
 初始化顺序不一定要严格遵守上述代码的顺序，但在初始化时首先要调用 setCallBack 接口(callback 文件的编写可以参考 demo )，再调用 Mars.init，最后再调用 makesureLongLinkConnect，中间顺序可以随意更改。
@@ -165,7 +167,7 @@ MarsServiceProxy.init(this, getMainLooper(),null);
 
 不管是 mars-core 还是 mars-wrapper，使用 STN 前并没有主动调用```System.loadLibrary```，这是因为在 Mars.java 中已经做了这个工作。在网络切换时mars-wrapper也没有主动调用```BaseEvent.onNetworkChange()```，因为这个在 mars-wrapper 中已经帮忙完成。但不管**哪种接入方式在下面几个事件发生后需要主动调用**。
 
-前后台切换时需要主动调用：
+前后台切换时(**注意：STN 默认是后台，所以初始化 STN 后需要主动调用一次**```BaseEvent.onForeground(true)```)需要主动调用：
 
 ```java
 BaseEvent.onForeground(boolean);

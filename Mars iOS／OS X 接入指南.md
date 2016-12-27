@@ -102,6 +102,10 @@ appender_close();
     mars::stn::SetLonglinkSvrAddr(ipAddress,ports);
 }
 
+- (void)reportEvent_OnForeground:(BOOL)isForeground {
+    mars::baseevent::OnForeground(isForeground);
+}
+
 - (void)makesureLongLinkConnect {
     mars::stn::MakesureLonglinkConnected();
 }
@@ -116,7 +120,7 @@ appender_close();
 }
 ```
 
-当发生前后台切换时调用：
+当发生前后台切换时(**注意：STN 默认是后台，所以初始化 STN 后需要主动调用一次**```BaseEvent.onForeground(true)```)调用：
 
 ```objc
 - (void)reportEvent_OnForeground:(BOOL)isForeground {
