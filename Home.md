@@ -12,15 +12,15 @@ Mars 是微信官方的终端基础组件, 是一个业务性无关,平台性无
 4. STN：信令传输网络模块，负责终端与服务器的小数据信令通道。包含了微信终端在移动网络上的大量优化经验与成果，经历了微信海量用户的考验。
 
 ##为什么使用 Mars
-||Mars|AFNtworking|Retrofit|OkHttp|
+||Mars|AFNetworking|Retrofit|OkHttp|
 |-----|-----|-----|-----|----|
 |跨平台|yes|no|no|no|
 |实现语言|C++|Objective-C|Java|Java|
-|具体实现|基于 socket|基于 HTTP|基于 HTTP|基于 HTTP|
+|具体实现|基于 socket|基于 HTTP|基于 OkHttp|基于 HTTP|
 |支持完整的 HTTP|no|yes|yes|yes|
 |支持长连|yes|no|no|no|
 |日志|yes|no|no|no|
-|DNS 扩展|yes|no|no|yes|
+|DNS 扩展|yes|no|yes|yes|
 |结合移动 App做设计|yes|no|no|no|
 
 **总的来说**
