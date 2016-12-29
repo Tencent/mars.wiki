@@ -65,7 +65,7 @@ ps aux|grep gradle
 打开mars源码目录下samples/android/build.gradle，待gradle sync完成，直接启动即可。
 
 若开发者使用本地Server服务，有多种方法可供选择：
-方法一、修改替换云服务域名`www.marsopen.cn`的NewDNS解析(MarsServiceStub.java)：
+方法一、修改替换云服务域名`marsopen.cn`的NewDNS解析(MarsServiceStub.java)：
 
 ```java
 {
@@ -80,7 +80,7 @@ ps aux|grep gradle
 
 将`"118.89.24.72"`替换为`"127.0.0.1"`，并且需要将app/build.gradle里的useLocalMarsWrapper修改为true，使用本地wrapper project
 
-方法二、全局搜索www.marsopen.cn，修改替换为localhost
+方法二、全局搜索marsopen.cn，修改替换为localhost
 
 推荐方法二
 
@@ -108,7 +108,7 @@ ps aux|grep gradle
 进入mars源码目录下samples/iOS/iOSDemo or samples/Mac选择xcodeproj启动，
 若使用本地Server服务，
 
-方法一、需要修改替换云服务域名`www.marsopen.cn`的NewDNS解析(stn_callback.mm)：
+方法一、需要修改替换云服务域名`marsopen.cn`的NewDNS解析(stn_callback.mm)：
 
 ```cpp
 std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
@@ -118,7 +118,7 @@ std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
 }
 ```
 
-方法二、全局搜索www.marsopen.cn，修改替换为localhost，删除stn_callback.mm的OnNewDns方法中的
+方法二、全局搜索marsopen.cn，修改替换为localhost，删除stn_callback.mm的OnNewDns方法中的
 ```cpp
 	vector.push_back("118.89.24.72");
 ```
