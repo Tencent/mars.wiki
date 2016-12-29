@@ -64,7 +64,8 @@ ps aux|grep gradle
 当使用Mars开发团队提供的腾讯云服务时，无需对Android Sample进行任何修改，使用Android Studio
 打开mars源码目录下samples/android/build.gradle，待gradle sync完成，直接启动即可。
 
-若开发者使用本地Server服务，则需要修改替换云服务域名`www.marsopen.cn`的NewDNS解析(MarsServiceStub.java)：
+若开发者使用本地Server服务，有多种方法可供选择：
+方法一、修改替换云服务域名`www.marsopen.cn`的NewDNS解析(MarsServiceStub.java)：
 
 ```java
 {
@@ -77,7 +78,9 @@ ps aux|grep gradle
 }
 ```
 
-将`"118.89.24.72"`替换为`"127.0.0.1"`。
+将`"118.89.24.72"`替换为`"127.0.0.1"`，并且需要将app/build.gradle里的useLocalMarsWrapper修改为true，使用本地wrapper project
+
+方法二、全局搜索www.marsopen.cn，修改替换为localhost
 
 启动Android Sample后进入会话列表界面：
 
