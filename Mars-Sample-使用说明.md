@@ -118,6 +118,10 @@ std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
 }
 ```
 
-方法二、全局搜索www.marsopen.cn，修改替换为localhost
+方法二、全局搜索www.marsopen.cn，修改替换为localhost，删除stn_callback.mm的OnNewDns方法中的
+```cpp
+	vector.push_back("118.89.24.72");
+```
+
 
 推荐方法二
