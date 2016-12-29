@@ -11,6 +11,8 @@ Mars Sample 使用说明
 
 如果开发者想要本地体验，可以遵照下面的方法。
 
+要求环境Jdk8, python2.7
+
 ##Server启动
 
 进入mars源码目录下的samples/server，执行start_server.py脚本，选择对应平台
