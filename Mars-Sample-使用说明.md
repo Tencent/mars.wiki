@@ -82,6 +82,8 @@ ps aux|grep gradle
 
 方法二、全局搜索www.marsopen.cn，修改替换为localhost
 
+推荐方法二
+
 启动Android Sample后进入会话列表界面：
 
 ![](images/showconv.png)
@@ -104,7 +106,9 @@ ps aux|grep gradle
 ##iOS/Mac Sample
 
 进入mars源码目录下samples/iOS/iOSDemo or samples/Mac选择xcodeproj启动，
-若使用本地Server服务，则需要修改替换云服务域名`www.marsopen.cn`的NewDNS解析(stn_callback.mm)：
+若使用本地Server服务，
+
+方法一、需要修改替换云服务域名`www.marsopen.cn`的NewDNS解析(stn_callback.mm)：
 
 ```cpp
 std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
@@ -113,3 +117,7 @@ std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
 	return vector;
 }
 ```
+
+方法二、全局搜索www.marsopen.cn，修改替换为localhost
+
+推荐方法二
