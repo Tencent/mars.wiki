@@ -1,6 +1,6 @@
 Mars iOS/OS X 接入指南          
 ====================================
-
+所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
 ##编译
 ```python
 python build_apple.py
