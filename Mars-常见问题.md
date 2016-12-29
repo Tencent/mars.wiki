@@ -6,6 +6,10 @@ Mars 只是一个客户端的解决方案，并不包括服务端的代码。 �
 ## Mars 中哪些模块是可以独立使用的？
 Xlog 是可以独立使用的，SDT 暂时不可以单独使用。
 
+## Xlog 文件怎么查看？
+
+如果没有修改相关逻辑，使用的默认实现的话，解压脚本在[log/crypt/decode_mars_log_file.py](https://github.com/Tencent/mars/tree/master/mars/log/crypt)
+
 #Android
 ## 执行 python build_android.py 编译错误
 先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上。如若仍然不能解决，请联系我们。
