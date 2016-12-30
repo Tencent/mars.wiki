@@ -21,6 +21,9 @@ Xlog 是可以独立使用的，SDT 暂时不可以单独使用。
 
 如果没有修改相关逻辑，使用的默认实现的话，解压脚本在[log/crypt/decode_mars_log_file.py](https://github.com/Tencent/mars/tree/master/mars/log/crypt)
 
+## Xlog 目录下存放的 mmap2 文件有什么用?
+mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在以 xlog 为后缀的文件中。
+
 #Android
 ## 执行 python build_android.py 编译错误
 先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上。如若仍然不能解决，请联系我们。
