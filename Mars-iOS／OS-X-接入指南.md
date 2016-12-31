@@ -54,6 +54,16 @@ appender_open(kAppednerAsync, [logPath UTF8String], "Test");
 appender_close();
 ```
 
+上面的步骤介绍了在iOS/OSX中如何在进程启动和退出时打开关闭xlog，下面还需要讲一下xlog的使用方法，我们可以看到上图中Component部分有LogUtil.h & LogUtil.mm，这是我们为objc开发者提供的上层应用封装，可以使用LogUtil中的宏进行日志打印。
+```
+LOG_DEBUG(TAG, @"I wanna say: %@", @"hello mars!");
+LOG_INFO(TAG, @"I wanna say: %@", @"hello mars!");
+LOG_WARNING(TAG, @"I wanna say: %@", @"hello mars!");
+LOG_ERROR(TAG, @"I wanna say: %@", @"hello mars!");
+TAG请自行定义
+```
+上述四种日志级别，开发者可自行选择。
+
 需要注意：
 
 * 保存 log 的目录请使用单独的目录，不要存放任何其他文件防止被 xlog 自动清理功能误删。 
