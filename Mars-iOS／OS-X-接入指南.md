@@ -54,15 +54,22 @@ appender_open(kAppednerAsync, [logPath UTF8String], "Test");
 appender_close();
 ```
 
-上面的步骤介绍了在iOS/OSX中如何在进程启动和退出时打开关闭xlog，下面还需要讲一下xlog的使用方法，我们可以看到上图中Component部分有LogUtil.h & LogUtil.mm，这是我们为objc开发者提供的上层应用封装，可以使用LogUtil中的宏进行日志打印。
+上面的步骤介绍了在iOS/OSX中如何在进程启动和退出时打开关闭xlog，下面还需要讲一下xlog的使用方法，我们可以看到上图中Component部分有
+```
+LogUtil.h
+```
+这是我们为objc开发者提供的上层应用封装，开发者可将其复制到自己的代码中进行修改或直接使用，日志打印宏支持可变参数。
 ```
 LOG_DEBUG(TAG, @"I wanna say: %@", @"hello mars!");
+
 LOG_INFO(TAG, @"I wanna say: %@", @"hello mars!");
+
 LOG_WARNING(TAG, @"I wanna say: %@", @"hello mars!");
+
 LOG_ERROR(TAG, @"I wanna say: %@", @"hello mars!");
+
 TAG请自行定义
 ```
-上述四种日志级别，开发者可自行选择。
 
 需要注意：
 
