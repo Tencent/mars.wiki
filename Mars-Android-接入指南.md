@@ -180,4 +180,9 @@ BaseEvent.onForeground(boolean);
 StnLogic.reset();
 ```
 
+更详细的的接口说明请参考 [Mars Android 接口说明]()
+
+
+
+
 

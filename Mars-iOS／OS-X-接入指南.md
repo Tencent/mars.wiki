@@ -170,3 +170,5 @@ github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 
 ![](images/ios_debug.png)
 
+更详细的的接口说明请参考 [Mars iOS/OS X 接口说明]()
+
