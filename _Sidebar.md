@@ -7,7 +7,9 @@
 ####进阶
 [Mars 自定义扩展](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)  
 [Mars Sample 使用说明](https://github.com/Tencent/mars/wiki/Mars-sample-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)  
-[Mars Benchmark](https://github.com/Tencent/mars/wiki/Mars-Benchmark)
+[Mars Benchmark](https://github.com/Tencent/mars/wiki/Mars-Benchmark)  
+[Mars Android 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)   
+[Mars iOS/OS X 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
   
 ####文章
 [Android微信智能心跳方案](http://mp.weixin.qq.com/s/ghnmC8709DvnhieQhkLJpA)

@@ -1,5 +1,3 @@
-Mars 自定义扩展      
-====================================
 目前 Mars 支持自定义 xlog 的加密部分和长短连协议加解包部分。需要强调的是想要自定义这些扩展，需要在本地编译 Mars 才可以，编译方法见 [Mars Android 接入指南](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E6%9C%AC%E5%9C%B0%E7%BC%96%E8%AF%91) 和 [Mars iOS/OS X 接入指南](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97) 中的编译部分。切记，在自定义实现时，**可以增加函数，但是不能删除头文件中已有的函数，也不能修改头文件中的函数原型。**
 
 ##自定义 xlog 加密

@@ -1,6 +1,3 @@
-Mars Android 接入指南          
-====================================
-
 ## gradle 接入
 gradle 接入使用的日志加密算法是不加密的，长连接短连接加解包也是默认的，如需自定义请参考[本地编译](#local_compile)
 
@@ -180,7 +177,7 @@ BaseEvent.onForeground(boolean);
 StnLogic.reset();
 ```
 
-更详细的的接口说明请参考 [Mars Android 接口说明]()
+更详细的的接口说明请参考 [Mars Android 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
 
 
 

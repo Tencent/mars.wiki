@@ -1,5 +1,3 @@
-Mars iOS/OS X 接入指南          
-====================================
 所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
 ##编译
 ```python
@@ -170,5 +168,5 @@ github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 
 ![](images/ios_debug.png)
 
-更详细的的接口说明请参考 [Mars iOS/OS X 接口说明]()
+更详细的的接口说明请参考 [Mars iOS/OS X 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
 
