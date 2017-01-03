@@ -36,7 +36,7 @@ Enter menu:
 4. build xlog shared libs.
 5. exit.
 ```
-
+**注意如果遇到：error: unknown warning option '-Wclobbered'; did you mean '-Wconsumed'? 类似的错误，请换用ndk-r11c的版本编译。**
 如需要[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)，请选择```static libs```选项，即 1 和 3。选项 1 和 2 输出结果全部在 mars\_android\_sdk 目录中，3 和 4 输出结果全部在 mars\_xlog\_sdk 目录中。
 
 用选项 1 做范例。mars\_android\_sdk 中编译后的输出文件详细介绍如下：
@@ -178,7 +178,6 @@ StnLogic.reset();
 ```
 
 更详细的的接口说明请参考 [Mars Android 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)
-
 
 
 
