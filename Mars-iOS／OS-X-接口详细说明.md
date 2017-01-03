@@ -145,7 +145,7 @@ cmdid : push 下来的消息的命令号。
 msgpayload : push 下来的数据。
 
 ```cpp
-virtual bool Req2Buf(int32_t taskid, void* const user_context, AutoBuffer& outbuffer, int& error_code, const int error_code) = 0;
+virtual bool Req2Buf(int32_t taskid, void* const user_context, AutoBuffer& outbuffer, int& error_code, const int channel_select) = 0;
 ```
 要求上层对 Task 组包。
 
@@ -157,7 +157,7 @@ outbuffer : 返回的组包好的数据。
 
 error_code : 返回的组包的错误码，Mars 用作打日志，不会根据该值做相关逻辑。 
 
-error_code : 该 Task 所用的长连还是短连。
+channel_select : 该 Task 所用的长连还是短连。
 
 return : true 组包成功，false 组包失败。
 
