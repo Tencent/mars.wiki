@@ -230,7 +230,7 @@ public static final int SERVER_DOWN = 5;
 longlinkstatus : 长连接的状态，值的范围和status相同。
 
 ```java
-int getLongLinkIdentifyCheckBuffer(ByteArrayOutputStream identifyReqBuf, ByteArrayOutputStream hashCodeBuffer, int[] reqRespCmdID);
+int getLongLinkIdentifyCheckBuffer(ByteArrayOutputStream identifyReqBuf, ByteArrayOutputStream hashCodeBuffer, int[] reqCmdID);
 ```
 要求上层生成长链接数据校验包,在长链接连接上之后使用,用于验证客户端身份和同步消息。
 
@@ -239,7 +239,7 @@ identifyReqBuf :   校验包数据内容。
 
 hashCodeBuffer :   校验包的 hash。
 
-reqRespCmdID   :   数据校验的 cmd id，是用户自定义的值，需要上层设置。
+reqCmdID   :   数据校验的 cmd id，是用户自定义的值，需要上层设置,该数组长度为1，只能设置一个值。
 
 return : ECHECK\_NOW(需要校验), ECHECK\_NEVER(不校验), ECHECK\_NEXT(下一次再询问)。
 
