@@ -1,7 +1,7 @@
 ## gradle 接入
 gradle 接入使用的日志加密算法是不加密的，长连接短连接加解包也是默认的，如需自定义请参考[本地编译](#local_compile)
 
-目前 gradle 接入支持两种方式：mars-core 和 mars-wrapper。只是做个 sample 的话建议可以使用 mars-wrapper， 但是如果在实际 App 中使用 mars，建议使用 mars-core 和[本地编译](#local_compile)
+目前 gradle 接入支持两种方式：mars-core 和 mars-wrapper。只是做个 sample 的话建议可以使用 mars-wrapper， 但是如果在实际 App 中使用 mars，建议使用 mars-core 或[本地编译](#local_compile)
 
 在 app 的 gradle 文件 app/build.gradle，添加 Mars 的库依赖:
 
