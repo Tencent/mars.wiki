@@ -130,7 +130,7 @@ public boolean networkStatusSensitive;	// true 没网络的情况下任务会直
 public int priority;    // 任务的优先级，可选值见 ETASK_PRIORITY_XX。
 public int retryCount = -1;	// 任务重试次数，设为-1，如果任务失败，会走 Mars 的重试逻。辑，设置大于等于0的数，会以此为准，默认值-1。
 public int serverProcessCost;   //该 Task 等待SVR处理的最长时间,也即预计的SVR处理耗时。
-public int totalTimeout;    	// 该 Task 总的超时时间，设置大于零的值，会走 Mars 的超时逻辑，否则以此值为准，默认值为0。
+public int totalTimeout;    	// 该 Task 总的超时时间，设置小于等于零的值，会走 Mars 的超时逻辑，否则以此值为准，默认值为0。
 public Object userContext;      // 用户变量，可填任何值，Mars 不会更改该变量。
 public String reportArg;	// 统计上报所用，可忽略。
 ```
