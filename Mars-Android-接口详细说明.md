@@ -239,7 +239,7 @@ identifyReqBuf :   校验包数据内容。
 
 hashCodeBuffer :   校验包的 hash。
 
-reqRespCmdID   :   数据校验的 cmd id。
+reqRespCmdID   :   数据校验的 cmd id，是用户自定义的值，需要上层设置。
 
 return : ECHECK\_NOW(需要校验), ECHECK\_NEVER(不校验), ECHECK\_NEXT(下一次再询问)。
 
