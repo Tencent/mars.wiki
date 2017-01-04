@@ -34,7 +34,7 @@ mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在�
 使用 Xlog 的时候请尽量不要使用同步模式，同步模式会直接写文件，同步模式主要为了调试环境用的。推荐的模式为异步模式，INFO级别。
 
 ### Xlog 对日志文件的自动清理逻辑是怎么样的？
-每次启动时会删除过期文件，只保留十天内的日志文件(该值定义在[appender.cc](appender.cc)中的 kMaxLogAliveTime )，所以给 Xlog 的目录请使用单独目录，防止误删其他文件。目前不会根据文件大小进行清理。
+每次启动时会删除过期文件，只保留十天内的日志文件(该值定义在[appender.cc](https://github.com/Tencent/mars/blob/master/mars/log/src/appender.cc)中的 kMaxLogAliveTime )，所以给 Xlog 的目录请使用单独目录，防止误删其他文件。目前不会根据文件大小进行清理。
 #Android
 ### 执行 python build_android.py 编译错误
 先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上。如若仍然不能解决，请联系我们。
