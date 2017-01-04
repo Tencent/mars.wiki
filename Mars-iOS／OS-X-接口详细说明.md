@@ -108,7 +108,7 @@ int32_t     priority;  // 任务的优先级，可选值见 kTaskPriorityXXX。
 
 int32_t     retry_count;  // 任务重试次数，设为-1，如果任务失败，会走 Mars 的重试逻。辑，设置大于等于0的数，会以此为准，默认值-1。
 int32_t     server_process_cost;  //该 Task 等待SVR处理的最长时间,也即预计的SVR处理耗时。
-int32_t     total_timetout;  // 该 Task 总的超时时间，设置大于零的值，会走 Mars 的超时逻辑，否则以此值为准，默认值为0。
+int32_t     total_timetout;  // 该 Task 总的超时时间，设置小于等于零的值，会走 Mars 的超时逻辑，否则以此值为准，默认值为0。
 
 void*       user_context;  // 用户变量，可填任何值，Mars 不会更改该变量。
 std::string report_arg;  // 统计上报所用，可忽略。
