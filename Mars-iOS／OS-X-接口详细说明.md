@@ -42,17 +42,16 @@ void appender_set_console_log(bool _is_open);
 void xlogger_SetLevel(TLogLevel _level);
 ```
 设置日志级别，变量见 xloggerbase.h 里 TLogLevel 的枚举值， Debug版本推荐 kLevelDebug， Release 版本推荐 kLevelInfo。
-```cpp
+
 ##### xlogger.h
 
 该文件包含打印日志最常调用的接口。
 
 
-
-
 ```cpp
 xverbose/xinfo/xdebug/xwran/xerror/xfatal/xassert...
 ```
+
  写日志时调用的接口。
  
 ### STN
