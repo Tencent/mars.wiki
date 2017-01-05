@@ -49,6 +49,6 @@ void shortlink_pack(const std::string& _url, const std::map<std::string, std::st
 
 1. 心跳包 cmdid = 6 可在longlink_packer.cc自定义
 2. signalling cmdid = 243。 cmdid 的值可在 longlink_packer.cc自定义。该功能不主动调用不会触发。
-3. push 数据包 seq = 0 目前不可自定义。
+3. push 数据包。默认 seq = 0
 
 注意自定义时不要与以上三种有冲突。
