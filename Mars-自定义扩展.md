@@ -43,7 +43,13 @@ void longlink_noop_resp_body(AutoBuffer& _body);
 ```cpp
 void shortlink_pack(const std::string& _url, const std::map<std::string, std::string>& _headers, const AutoBuffer& _body, AutoBuffer& _out_buff);
 ```
+## 自定义心跳包的间隔
 
+```cpp
+uint32_t longlink_noop_interval();
+```
+
+默认为 0，会走 Mars 自带的逻辑。若想自定义，该值给大于 0 的值即可，单位为 ms ,例如你想自定义 1min 的心跳间隔，需返回值 1*60*1000。
 ## 已经固定的几种协议
 目前Mars中已经固定了几种协议：
 
