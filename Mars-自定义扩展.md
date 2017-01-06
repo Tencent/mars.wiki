@@ -19,6 +19,7 @@ void CryptSyncLog(const char* const _log_data, size_t _input_len, char* _output,
 void CryptAsyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);
 ```
 
+自定义加密算法后，一定要修改解密 xlo g的 python 脚本。修改python的解压逻辑需要注意：因为日志是先压缩后再让你重定义加密的，所以解密脚本中需要先解密再解压，而且需要注意解密脚本中有两种类型：同步日志和异步日志，注意和你的加密算法对应上。
 
 ##自定义长连加解包
 长连的加包是在 Req2Buf 之后进行的，也即长连的 body 是 Req2Buf 得到的数据，长连的头部是加包上去的。加解包自定义实现可以在这两个函数中进行实现：
