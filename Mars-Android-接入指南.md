@@ -7,7 +7,7 @@ gradle 接入使用的日志加密算法是不加密的，长连接短连接加�
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-core:1.1.3'
+    compile 'com.tencent.mars:mars-core:1.1.4'
 }
 ```
 
@@ -15,7 +15,7 @@ dependencies {
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-wrapper:1.1.3'
+    compile 'com.tencent.mars:mars-wrapper:1.1.4'
 }
 ```
 接着就可以[使用](#call)了
