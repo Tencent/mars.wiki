@@ -37,7 +37,7 @@ Enter menu:
 5. exit.
 ```
 **注意如果遇到：error: unknown warning option '-Wclobbered'; did you mean '-Wconsumed'? 类似的错误，请换用ndk-r11c的版本编译。**
-如需要[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)，请选择```static libs```选项，即 1 和 3。选项 1 和 2 输出结果全部在 mars\_android\_sdk 目录中，3 和 4 输出结果全部在 mars\_xlog\_sdk 目录中。
+如需要[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)，请选择```static libs```选项，即 2 和 3。选项 1 和 2 输出结果全部在 mars\_android\_sdk 目录中，3 和 4 输出结果全部在 mars\_xlog\_sdk 目录中。
 
 用选项 1 做范例。mars\_android\_sdk 中编译后的输出文件详细介绍如下：
 
