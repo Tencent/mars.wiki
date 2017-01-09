@@ -30,8 +30,8 @@ python build_android.py
 
 ```
 Enter menu:
-1. build mars static libs.
-2. build mars shared libs.
+1. build mars shared libs.
+2. build mars static libs.
 3. build xlog static libs.
 4. build xlog shared libs.
 5. exit.
