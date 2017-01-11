@@ -19,7 +19,7 @@ logDir : 日志写入目录，请给单独的目录，除了日志文件不要�
 nameprefix : 日志文件名的前缀，例如该值为TEST，生成的文件名为：TEST_20170102.xlog。
 
 ```java
-public static native void setErrLogOpen(boolean isOpen);
+public static native void setConsoleLogOpen(boolean isOpen);
 ```
 是否会把日志打印到 logcat 中， 默认不打印。
 
