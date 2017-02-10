@@ -99,7 +99,7 @@ std::string    cgi;   	// 短连的 URI，短连必填项。
 bool    send_only;   // true 为不需要等待回包，false 为需要等待回包。默认值为 false
 bool    need_authed; // true 为需要登陆态才能发送的任务，false 为任何状态下都可以发送的任务，默认值为 true。
 bool    limit_flow;  // true 在手机网络情况下会走流量限制，false 不会。默认值为 true。大数据包请置为 false。
-bool    limit_frequency;  // true 在手机网络情况下会走频率限制，false 不会。默认值为 true。 频繁发送相同包内容的 Task 请置为 false。
+bool    limit_frequency;  // true 会走频率限制，false 不会。默认值为 true。 频繁发送相同包内容的 Task 请置为 false。
 
 bool        network_status_sensitive;  // true 没网络的情况下任务会直接返回失败，不会尝试去走网络，false 即使没网络，也会尝试建立连接。默认为 false。
 int32_t     channel_strategy; // channel_select 为 kChannelBoth 情况下，该值为 kChannelNormalStrategy 长连存在则走长连，该值为 kChannelFastStrategy，即使长连存在，但是长连接队列里有别的任务的时候，会优先走短连接。默认值为 kChannelNormalStrategy
