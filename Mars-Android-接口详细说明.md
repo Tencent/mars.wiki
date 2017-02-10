@@ -123,7 +123,7 @@ public ArrayList<String> shortLinkHostList;    //短连所用 host 或者 ip，�
 public boolean sendOnly; // true 为不需要等待回包，false 为需要等待回包。默认值为 false
 public boolean needAuthed;	// true 为需要登陆态才能发送的任务，false 为任何状态下都可以发送的任务，默认值为 true。
 public boolean limitFlow; // true 在手机网络情况下会走流量限制，false 不会。默认值为 true。大数据包请置为 false。
-public boolean limitFrequency; // true 在手机网络情况下会走频率限制，false 不会。默认值为 true。 频繁发送相同包内容的 Task 请置为 false。
+public boolean limitFrequency; // true 会走频率限制，false 不会。默认值为 true。 频繁发送相同包内容的 Task 请置为 false。
 
 public int channelStrategy;     // channelSelect 为 EBoth 情况下，该值为 ENORMAL 长连存在则走长连，该值为 EFAST，即使长连存在，但是长连接队列里有别的任务的时候，会优先走短连接。默认值为 ENORMAL
 public boolean networkStatusSensitive;	// true 没网络的情况下任务会直接返回失败，不会尝试去走网络，false 即使没网络，也会尝试建立连接。默认为 false。
