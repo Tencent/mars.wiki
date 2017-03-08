@@ -12,3 +12,5 @@
 ### SDT 结构图(by 黄泉)
 ![](images/sdt_struct.png)
 
+### 微信跨平台组件 mars-xlog 架构分析及迁移思路(by kakukeme)
+最近微信开源了他们的跨平台组件 mars，前段时间看到他们发的微信终端跨平台组件 mars 系列（一） - 高性能日志模块 xlog 就已经有点跃跃欲试了，我们打算学习一下并尝试迁移。[点击阅读全文>>](http://blog.desmondyao.com/mars-xlog/)
