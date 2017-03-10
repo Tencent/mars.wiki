@@ -7,6 +7,7 @@ STN 是 Mars 的核心部分，提供了小数据的网络解决方案。在这�
 * 以下测试记录的时间单位均为秒；
 * 由于测试使用 Mars Sample 的服务器只有1个 IP，为了使 STN 的复合连接策略生效，在 onNewDns 中返回 4 个相同的 IP；
 * 由于测试 IP、Port 资源有限，禁用了源码中的 Ban IP 策略；
+* 目前暂时只做了短连的对比。
 * Benchmark 测试代码为 samples 目录下搜索：benchmark_afnetworking_mars.mm, BenchMarkTest.java
 
 #### [Mars VS AFNetworking Benchmark](#afnetworking)
@@ -91,8 +92,7 @@ Config 为模拟网络参数（3G、2G 为 iOS 自带配置，30% Loss 的配置
 |2G|平均耗时：6.84 总耗时: 342|平均耗时：6.82 总耗时： 341|
 
 ************
-<span id="okhttp"/>
-## 二、Mars VS OkHttp
+## <a name='okhttp'>二、Mars VS OkHttp</a>
 ### 1. Mars VS OkHttp in Different Network
 
 测试 Mars VS OkHttp 在不同网络下的表现性能。测试方法：
