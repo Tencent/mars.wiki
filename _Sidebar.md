@@ -11,7 +11,7 @@
 [Mars iOS/OS X 接口详细说明](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%8F%A3%E8%AF%A6%E7%BB%86%E8%AF%B4%E6%98%8E)  
 [Mars 其他资料](https://github.com/Tencent/mars/wiki/Mars-%E5%85%B6%E4%BB%96%E7%9A%84%E4%B8%80%E4%BA%9B%E8%B5%84%E6%96%99)   
 [STN Benchmark](https://github.com/Tencent/mars/wiki/STN-Benchmark)   
-[Xlog Benchmark](https://github.com/Tencent/mars/wiki/Mars-Benchmark) 
+[Xlog Benchmark](https://github.com/Tencent/mars/wiki/Xlog-Benchmark) 
   
 ####文章
 [Android微信智能心跳方案](http://mp.weixin.qq.com/s/ghnmC8709DvnhieQhkLJpA)
