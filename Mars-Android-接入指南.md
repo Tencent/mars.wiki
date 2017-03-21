@@ -75,9 +75,9 @@ Enter menu:
 
 ```
 
-##<a name='call'>使用</a>
+## <a name='call'>使用</a>
 
-###xlog
+### xlog
 **不管是 mars-core 还是 mars-wrapper 或者是进行的本地编译，使用 xlog 的方式都是一样的。**  
 推荐在 程序启动时加载 xlog：
 
