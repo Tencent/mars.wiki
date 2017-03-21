@@ -1,5 +1,5 @@
 所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
-##编译
+## 编译
 ```python
 python build_apple.py
 ```
@@ -22,9 +22,9 @@ python build_apple.py
 
 其中红色部分为 mars 提供的部分，黄色部分是使用 mars 需要的系统库，绿色部分为需要开发者自行实现的 callback 部分。
 
-##使用
+## 使用
 
-###xlog
+### xlog
 
 推荐在 main.mm 的 main 函数里初始化：
 
@@ -76,7 +76,7 @@ TAG请自行定义
 * debug 版本下建议把控制台日志打开，日志级别设为 Debug, release 版本建议把控制台日志关闭，日志级别使用 Info.
 
 
-###stn
+### stn
 建议在 didFinishLaunchingWithOptions 函数中或者使用网络之前进行初始化：
 
 ```objc
@@ -150,7 +150,7 @@ TAG请自行定义
 }
 ```
 
-##调试
+## 调试
 github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 
 * master 分支；最近一次 release 的稳定代码，我们在 master 分支打 tag，所有 master 上的代码都应是经过微信全量验证过;
