@@ -74,7 +74,7 @@ mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在�
 ```java
 BaseEvent.onForeground(boolean);
 ``` 
-#iOS/OS X
+# iOS/OS X
 
 ### 为什么 Apple 系平台没有通过 CocoaPods 来管理类库？
 我们一直认为合适的才是最好的。Mars 是有很多子项目，每个子项目是单独的编译配置，这点 CocoaPods 做不到，因为 CocoaPods 是一个项目文件，如果引入 CocoaPods 就必须多维护一套编译脚本，而且丢失了我们目前多个子项目的优势，所以并不适合我们的项目。
