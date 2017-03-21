@@ -1,7 +1,7 @@
 Mars -- 微信跨平台跨业务基础组件          
 ====================================
 
-##Mars 是什么
+## Mars 是什么
 Mars 是微信官方的终端基础组件, 是一个业务性无关,平台性无关 使用C++ 编写的基础组件。目前已接入微信 Android、iOS、Mac、Windows、WP、UWP 等客户端。**注意：目前仅支持Android、iOS、Mac 平台，其他平台会在后续的版本中很快支持**
 
 它主要包括以下几个部分：
@@ -11,8 +11,8 @@ Mars 是微信官方的终端基础组件, 是一个业务性无关,平台性无
 3. SDT：网络诊断模块；
 4. STN：信令传输网络模块，负责终端与服务器的小数据信令通道。包含了微信终端在移动网络上的大量优化经验与成果，经历了微信海量用户的考验。
 
-##为什么使用 Mars
-||Mars|AFNetworking|OkHttp|
+## 为什么使用 Mars
+|&nbsp;|Mars|AFNetworking|OkHttp|
 |-----|-----|-----|----|
 |跨平台|yes|no|no|
 |实现语言|C++|Objective-C|Java|
@@ -47,27 +47,21 @@ Mars 是一个结合移动 App 所设计的基于 socket 层的解决方案，�
 为了方便大家更容易的接入 Mars 或讨论相关技术，大家可加入 QQ 交流群 581426866。为了方便大家交流，入群请注明姓名与公司等信息。
 
 ![group](wiki/images/group.png)
-##更多文章
+## 更多文章
 
 
 [Android 微信智能心跳方案](http://mp.weixin.qq.com/s/ghnmC8709DvnhieQhkLJpA)
 
-[微信 Mars — 移动互联网下的高质量网络连接探索（小蛮腰科技大会PPT)]
-(https://github.com/WeMobileDev/article/blob/master/%E5%BE%AE%E4%BF%A1Mars%20%E2%80%94%20%E7%A7%BB%E5%8A%A8%E4%BA%92%E8%81%94%E7%BD%91%E4%B8%8B%E7%9A%84%E9%AB%98%E8%B4%A8%E9%87%8F%E7%BD%91%E7%BB%9C%E8%BF%9E%E6%8E%A5%E6%8E%A2%E7%B4%A2.pdf)
+[微信 Mars — 移动互联网下的高质量网络连接探索（小蛮腰科技大会PPT)](https://github.com/WeMobileDev/article/blob/master/%E5%BE%AE%E4%BF%A1Mars%20%E2%80%94%20%E7%A7%BB%E5%8A%A8%E4%BA%92%E8%81%94%E7%BD%91%E4%B8%8B%E7%9A%84%E9%AB%98%E8%B4%A8%E9%87%8F%E7%BD%91%E7%BB%9C%E8%BF%9E%E6%8E%A5%E6%8E%A2%E7%B4%A2.pdf)
 
-[微信终端跨平台组件 Mars 系列（一） - 高性能日志模块 xlog] 
-(http://mp.weixin.qq.com/s/cnhuEodJGIbdodh0IxNeXQ)
+[微信终端跨平台组件 Mars 系列（一） - 高性能日志模块 xlog](http://mp.weixin.qq.com/s/cnhuEodJGIbdodh0IxNeXQ)
 
-[微信 Mars：客户端跨平台组件的开发经验]
-(http://mp.weixin.qq.com/s/obfHNHYXDZDMGrZd-TpRGA)
+[微信 Mars：客户端跨平台组件的开发经验](http://mp.weixin.qq.com/s/obfHNHYXDZDMGrZd-TpRGA)
 
-[微信终端跨平台组件 Mars 系列 (二) - 信令传输超时设计] 
-(http://mp.weixin.qq.com/s/PnICVDyVuMSyvpvTrdEpSQ)
+[微信终端跨平台组件 Mars 系列 (二) - 信令传输超时设计](http://mp.weixin.qq.com/s/PnICVDyVuMSyvpvTrdEpSQ)
 
-[微信终端跨平台组件 Mars 系列（三）连接超时与 IP&Port 排序]
-(http://mp.weixin.qq.com/s?__biz=MzAwNDY1ODY2OQ==&mid=2649286458&idx=1&sn=320f690faa4f97f7a49a291d4de174a9&chksm=8334c3b8b4434aae904b6d590027b100283ef175938610805dd33ca53f004bd3c56040b11fa6#rd)
+[微信终端跨平台组件 Mars 系列（三）连接超时与 IP&Port 排序](http://mp.weixin.qq.com/s?__biz=MzAwNDY1ODY2OQ==&mid=2649286458&idx=1&sn=320f690faa4f97f7a49a291d4de174a9&chksm=8334c3b8b4434aae904b6d590027b100283ef175938610805dd33ca53f004bd3c56040b11fa6#rd)
 
 [微信终端跨平台组件 Mars 系列 - 我们如约而至](https://github.com/WeMobileDev/article/blob/master/%E5%BE%AE%E4%BF%A1%E7%BB%88%E7%AB%AF%E8%B7%A8%E5%B9%B3%E5%8F%B0%E7%BB%84%E4%BB%B6%20Mars%20%E7%B3%BB%E5%88%97%20-%20%E6%88%91%E4%BB%AC%E5%A6%82%E7%BA%A6%E8%80%8C%E8%87%B3.md)
 
-[微信客户端怎样应对弱网络（GMCC会议PPT)]
-(https://github.com/WeMobileDev/article/blob/master/%E5%BE%AE%E4%BF%A1%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%80%8E%E6%A0%B7%E5%BA%94%E5%AF%B9%E5%BC%B1%E7%BD%91%E7%BB%9C.pdf)
+[微信客户端怎样应对弱网络（GMCC会议PPT)](https://github.com/WeMobileDev/article/blob/master/%E5%BE%AE%E4%BF%A1%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%80%8E%E6%A0%B7%E5%BA%94%E5%AF%B9%E5%BC%B1%E7%BD%91%E7%BB%9C.pdf)
