@@ -10,7 +10,7 @@
 
 
 
-##Server启动
+## Server启动
 
 进入mars源码目录下的samples/server，执行start_server.py脚本，选择对应平台
 
@@ -56,7 +56,7 @@ ps aux|grep gradle
 目录查看日志，确认是否启动成功。
 
 
-##Android Sample
+## Android Sample
 
 当使用Mars开发团队提供的腾讯云服务时，无需对Android Sample进行任何修改，使用Android Studio
 打开mars源码目录下samples/android/build.gradle，待gradle sync完成，直接启动即可。
@@ -100,7 +100,7 @@ ps aux|grep gradle
 
 如图中表示拉取会话列表的通信通过HTTP短连接执行了两次失败。
 
-##iOS/Mac Sample
+## iOS/Mac Sample
 
 进入mars源码目录下samples/iOS/iOSDemo or samples/Mac选择xcodeproj启动，
 若使用本地Server服务，
