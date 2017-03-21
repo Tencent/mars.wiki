@@ -1,6 +1,6 @@
 目前 Mars 支持自定义 xlog 的加密部分和长短连协议加解包部分。需要强调的是想要自定义这些扩展，需要在本地编译 Mars 才可以，编译方法见 [Mars Android 接入指南](https://github.com/Tencent/mars/wiki/Mars-Android-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E6%9C%AC%E5%9C%B0%E7%BC%96%E8%AF%91) 和 [Mars iOS/OS X 接入指南](https://github.com/Tencent/mars/wiki/Mars-iOS%EF%BC%8FOS-X-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97) 中的编译部分。切记，在自定义实现时，**可以增加函数，但是不能删除头文件中已有的函数，也不能修改头文件中的函数原型。**
 
-##自定义 xlog 加密
+## 自定义 xlog 加密
 xlog 的具体实现可以参考[微信终端跨平台组件 Mars 系列（一） - 高性能日志模块 xlog] 
 (http://mp.weixin.qq.com/s/cnhuEodJGIbdodh0IxNeXQ)
 
@@ -21,7 +21,7 @@ void CryptAsyncLog(const char* const _log_data, size_t _input_len, char* _output
 
 自定义加密算法后，一定要修改解密 xlo g的 python 脚本。修改python的解压逻辑需要注意：因为日志是先压缩后再让你重定义加密的，所以解密脚本中需要先解密再解压，而且需要注意解密脚本中有两种类型：同步日志和异步日志，注意和你的加密算法对应上。
 
-##自定义长连加解包
+## 自定义长连加解包
 长连的加包是在 Req2Buf 之后进行的，也即长连的 body 是 Req2Buf 得到的数据，长连的头部是加包上去的。加解包自定义实现可以在这两个函数中进行实现：
 
 ```cpp
@@ -38,7 +38,7 @@ void longlink_noop_resp_body(AutoBuffer& _body);
 ```
 
 
-##自定义短连加解包
+## 自定义短连加解包
 和长连一样，短连的加包也是在 Req2Buf 之后进行的，也即短连的 body 是 Req2Buf 得到的数据，短连的头部是加包上去的。即使修改短连的加包逻辑也请只在 HTTP 协议基础上增减字段，建议不要改为其他协议，因为本身短连就是为了弥补长连私有协议的请求可能被中间设备丢掉而做的。
 
 ```cpp
