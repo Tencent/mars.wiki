@@ -17,7 +17,7 @@ python build_apple.py
 |shortlink_packer.h|编译 shortlink_packer.cc 需要使用的头文件，请勿修改。|
 
 以下接入部分可参考 *mars/samples/iOS 和 mars/samples/Mac*。 强调：**所有直接调用 C/C++接口的 Objc 源文件必须是 .mm 后缀，不能是.m 后缀。**
-##<a NAME="linker">链接</a>
+## <a NAME="linker">链接</a>
 ![](images/apple_linker.png)
 
 其中红色部分为 mars 提供的部分，黄色部分是使用 mars 需要的系统库，绿色部分为需要开发者自行实现的 callback 部分。
