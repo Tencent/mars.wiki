@@ -22,7 +22,7 @@ dependencies {
 
 
 ## <a name="local_compile">本地编译</a>
-所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
+所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries), 运行编译脚本之前也必须cd到此目录，在当前目录下运行。
 ```python
 python build_android.py
 ```
