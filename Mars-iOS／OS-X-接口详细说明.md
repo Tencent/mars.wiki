@@ -139,20 +139,20 @@ virtual void OnPush(uint64_t _channel_id, uint32_t _cmdid, uint32_t _taskid, con
 ```
 收到 SVR PUSH 下来的消息。
 
-_channel_id : 消息来自长连还是短连, 可忽略
-_cmdid : push 下来的消息的命令号。 
-_taskid : 任务 id, 暂时忽略
-_body : push 下来的数据。
-_extend : 扩展字段，暂时忽略
+\_channel_id : 通道 id, 可忽略   
+\_cmdid : push 下来的消息的命令号。  
+\_taskid : 任务 id, 暂时忽略 
+\_body : push 下来的数据。  
+\_extend : 扩展字段，暂时忽略 
 
 ```cpp
 virtual bool Req2Buf(uint32_t _taskid, void* const _user_context, AutoBuffer& outbuffer, AutoBuffer& extend, int& error_code, const int channel_select) = 0;
 ```
 要求上层对 Task 组包。
 
-_taskid : 任务 id。
+\_taskid : 任务 id。
 
-_user\_context : 和 Task.user_context 值相同。
+\_user\_context : 和 Task.user_context 值相同。
 
 outbuffer : 返回的组包好的数据。
 
