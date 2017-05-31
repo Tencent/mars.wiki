@@ -47,7 +47,7 @@ mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在�
 每次启动时会删除过期文件，只保留十天内的日志文件(该值定义在[appender.cc](https://github.com/Tencent/mars/blob/master/mars/log/src/appender.cc)中的 kMaxLogAliveTime )，所以给 Xlog 的目录请使用单独目录，防止误删其他文件。目前不会根据文件大小进行清理。如若想自定义清理逻辑请自行更改[appender.cc](https://github.com/Tencent/mars/blob/master/mars/log/src/appender.cc)中的 __del_timeout_file 函数。
 #Android
 ### 执行 python build_android.py 编译错误
-先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上。如若仍然不能解决，请联系我们。
+先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上，强烈建议使用 ndk-r11c(官方下载旧版本方法：下载最新版本的 url 中 ndk 版本号直接改为想要的版本号即可)。如若仍然不能解决，请联系我们。
 ### 如何调试
 目前 Mars 的项目组织方式在 Android 平台下调试并不友好，建议通过 xlog 输出的信息进行排查问题。
 

@@ -25,29 +25,33 @@ void CryptAsyncLog(const char* const _log_data, size_t _input_len, char* _output
 长连的加包是在 Req2Buf 之后进行的，也即长连的 body 是 Req2Buf 得到的数据，长连的头部是加包上去的。加解包自定义实现可以在这两个函数中进行实现：
 
 ```cpp
-void longlink_pack(uint32_t _cmdid, uint32_t _seq, const void* _raw, size_t _raw_len, AutoBuffer& _packed);
-int  longlink_unpack(const AutoBuffer& _packed, uint32_t& _cmdid, uint32_t& _seq, size_t& _package_len, AutoBuffer& _body);
+void (*longlink_pack)(uint32_t _cmdid, uint32_t _seq, const AutoBuffer& _body, const AutoBuffer& _extension, AutoBuffer& _packed, longlink_tracker* _tracker);
+int  (*longlink_unpack)(const AutoBuffer& _packed, uint32_t& _cmdid, uint32_t& _seq, size_t& _package_len, AutoBuffer& _body, AutoBuffer& _extension, longlink_tracker* _tracker);
 ```
 同时这里还可以针对心跳包(noop)进行自定义，默认的心跳包是只有一个长连接头部，没有 body 部分。
 
 ```cpp
-uint32_t longlink_noop_cmdid();
-uint32_t longlink_noop_resp_cmdid();
-void longlink_noop_req_body(AutoBuffer& _body);
-void longlink_noop_resp_body(AutoBuffer& _body);
+uint32_t (*longlink_noop_cmdid)();
+bool  (*longlink_noop_isresp)(uint32_t _taskid, uint32_t _cmdid, uint32_t _recv_seq, const AutoBuffer& _body, const AutoBuffer& _extend);
+void (*longlink_noop_req_body)(AutoBuffer& _body, AutoBuffer& _extend);
+void (*longlink_noop_resp_body)(const AutoBuffer& _body, const AutoBuffer& _extend);
 ```
-
+## 自定义长连复合连接连接阶段是否需要心跳包验证
+```cpp
+bool (*longlink_complexconnect_need_verify)();
+```
 
 ## 自定义短连加解包
 和长连一样，短连的加包也是在 Req2Buf 之后进行的，也即短连的 body 是 Req2Buf 得到的数据，短连的头部是加包上去的。即使修改短连的加包逻辑也请只在 HTTP 协议基础上增减字段，建议不要改为其他协议，因为本身短连就是为了弥补长连私有协议的请求可能被中间设备丢掉而做的。
 
 ```cpp
-void shortlink_pack(const std::string& _url, const std::map<std::string, std::string>& _headers, const AutoBuffer& _body, AutoBuffer& _out_buff);
+void (*shortlink_pack)(const std::string& _url, const std::map<std::string, std::string>& _headers, const AutoBuffer& _body, const AutoBuffer& _extension, AutoBuffer& _out_buff, shortlink_tracker* _tracker);
+
 ```
 ## 自定义心跳包的间隔
 
 ```cpp
-uint32_t longlink_noop_interval();
+uint32_t (*longlink_noop_interval)();
 ```
 
 默认为 0，会走 Mars 自带的逻辑。若想自定义，该值给大于 0 的值即可，单位为 ms ,例如你想自定义 1min 的心跳间隔，需返回值 1\*60\*1000。

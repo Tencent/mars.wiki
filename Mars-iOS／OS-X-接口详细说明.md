@@ -1,4 +1,4 @@
-## 接口说明(用作查询用，不建议在用 Mars 之前通读)
+## 接口说明(用作查询用，不建议在用 Mars 之前通读。部分接口是函数指针，本文档简写成函数)
 
 ### Xlog
 ##### appender.h
@@ -135,24 +135,28 @@ virtual std::vector<std::string> OnNewDns(const std::string& host);
 return : IP 列表，可返回 null。
 
 ```cpp
-virtual void OnPush(int32_t cmdid, const AutoBuffer& msgpayload) = 0;
+virtual void OnPush(uint64_t _channel_id, uint32_t _cmdid, uint32_t _taskid, const AutoBuffer& _body, const AutoBuffer& _extend) = 0;
 ```
 收到 SVR PUSH 下来的消息。
 
-cmdid : push 下来的消息的命令号。 
-
-msgpayload : push 下来的数据。
+_channel_id : 消息来自长连还是短连, 可忽略
+_cmdid : push 下来的消息的命令号。 
+_taskid : 任务 id, 暂时忽略
+_body : push 下来的数据。
+_extend : 扩展字段，暂时忽略
 
 ```cpp
-virtual bool Req2Buf(int32_t taskid, void* const user_context, AutoBuffer& outbuffer, int& error_code, const int channel_select) = 0;
+virtual bool Req2Buf(uint32_t _taskid, void* const _user_context, AutoBuffer& outbuffer, AutoBuffer& extend, int& error_code, const int channel_select) = 0;
 ```
 要求上层对 Task 组包。
 
-taskid : 任务 id。
+_taskid : 任务 id。
 
-user\_context : 和 Task.user_context 值相同。
+_user\_context : 和 Task.user_context 值相同。
 
 outbuffer : 返回的组包好的数据。
+
+extend : 扩展字段，暂时忽略
 
 error_code : 返回的组包的错误码，Mars 用作打日志，不会根据该值做相关逻辑。 
 
@@ -178,25 +182,25 @@ channel_select : 该 Task 所用的长连还是短连。
 return : 值见 stn.h 中 kTaskFailHandleXXX，解包成功返回kTaskFailHandleNormal，session 超时返回kTaskFailHandleSessionTimeout，解包失败并不再重试该任务返回kTaskFailHandleTaskEnd，其他错误返回kTaskFailHandleDefault。
 
 ```cpp
-virtual int  OnTaskEnd(int32_t taskid, void* const user_context, int error_type, int error_code) = 0;
+virtual int  OnTaskEnd(uint32_t _taskid, void* const _user_context, int _error_type, int _error_code) = 0;
 ```
 
-taskid : 任务 id。
+_taskid : 任务 id。
 
-user\_context : 和 Task.userContext 值相同。
+_user\_context : 和 Task.userContext 值相同。
 
-error\_type : Buf2Resp 的返回值
+_error\_type : Buf2Resp 的返回值
 
-error\_code : 值和 Buf2Resp 的 error\_code 相同
+_error\_code : 值和 Buf2Resp 的 error\_code 相同
 
 return : 返回该 Task 的错误码，用作统计上报。
 
 ```cpp
-virtual void ReportConnectStatus(int status, int longlink_status) = 0;
+virtual void ReportConnectStatus(int _status, int _longlink_status) = 0;
 ```
 Mars 的网络状态
 
-status : 综合长短连下的网络状态，值见：
+_status : 综合长短连下的网络状态，值见：
 
 ```cpp
 enum NetStatus {
@@ -210,30 +214,30 @@ enum NetStatus {
 };
 ```
 
-longlink\_status : 长连接的状态，值的范围和status相同。
+_longlink\_status : 长连接的状态，值的范围和status相同。
 
 ```cpp
-virtual int  GetLonglinkIdentifyCheckBuffer(AutoBuffer& identify_buffer, AutoBuffer& buffer_hash, int32_t& cmdid) = 0;
+virtual int  GetLonglinkIdentifyCheckBuffer(AutoBuffer& _identify_buffer, AutoBuffer& _buffer_hash, int32_t& _cmdid) = 0;
 ```
 要求上层生成长链接数据校验包,在长链接连接上之后使用,用于验证客户端身份和同步消息。
 
 
-identify\_buffer :   校验包数据内容。
+_identify\_buffer :   校验包数据内容。
 
-buffer\_hash :   校验包的 hash。
+_buffer\_hash :   校验包的 hash。
 
-cmdid   :   数据校验的 cmd id。
+_cmdid   :   数据校验的 cmd id。
 
 return : kCheckNow(需要校验), kCheckNext(不校验), kCheckNever(下一次再询问)。
 
 ```cpp
-virtual bool OnLonglinkIdentifyResponse(const AutoBuffer& response_buffer, const AutoBuffer& identify_buffer_hash) = 0;
+virtual bool OnLonglinkIdentifyResponse(const AutoBuffer& _response_buffer, const AutoBuffer& _identify_buffer_hash) = 0;
 ```
 校验包的回包。
 
-response\_buffer      :      SVR 回复的连接校验包。
+_response\_buffer      :      SVR 回复的连接校验包。
 
-identify\_buffer\_hash :   Client 请求的连接校验包的 hash 值。
+_identify\_buffer\_hash :   Client 请求的连接校验包的 hash 值。
 
 return : 成功返回 true，失败返回 false。
 
@@ -268,7 +272,6 @@ debugip : 长连接 debug IP
 
 ```cpp
 void SetShortlinkSvrAddr(const uint16_t port, const std::string& debugip);
-void SetShortlinkSvrAddr(const uint16_t port);
 ```
 设置短连的端口信息。
 
