@@ -84,6 +84,9 @@ release版本下是否混淆了代码，如果混淆了把mars相关的代码kee
  mars 是经过微信验证过的，稳定性方面是有保证的。不过你依然可以有自己的 crash 监控模块。
  native crash 捕捉原理是基于 linux 的信号机制进行堆栈回溯。具体实现可以参考 Android 内核源码中 libunwind 和 libcorkscrew。不建议使用 dlopen 进行调用，因为安全问题谷歌会在不久的将来禁止 dlopen 系统库(个别库除外)。 第三方 crash 捕捉服务推荐使用 [Bugly](https://bugly.qq.com/v2/)
  
+### xlog有大量的 ```signal 7 (SIGBUS), code 2 (BUS_ADRERR)``` crash, 什么原因导致的？
+[#204](https://github.com/Tencent/mars/issues/204) [#249](https://github.com/Tencent/mars/issues/249)。  
+注意：日志不要放在这个目录，不然就太占 data 空间了。缓存目录类似日志目录，要单独目录，防止清理逻辑误删其他文件，而且缓存目录一定要是data下的私有目录，可以使用 /data/data/packagename/files/xlog/
 ### 为什么长连断之后很长时间都不去尝试连？
 考虑用户的电量和流量，长连的连接策略会根据应用的前后台而不同。 请先确认是否忘记在前后台切换时主动调用
 
