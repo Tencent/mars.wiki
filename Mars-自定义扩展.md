@@ -12,7 +12,7 @@ xlog 的具体实现可以参考[微信终端跨平台组件 Mars 系列（一�
 
 所以结构体中有四部分是不能去除的：magic start、length、log、magic end。其他部分可以根据需要增减。
 
-日志默认是不加密的。如果你只是想更改加密算法的话，只需要修改两个函数：
+日志默认是提供 ecdh +tea的混合加密算法，具体使用方法见 Xlog 加密指引。如果你只是想更改加密算法的话，只需要修改两个函数：
 
 ```cpp
 void CryptSyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);

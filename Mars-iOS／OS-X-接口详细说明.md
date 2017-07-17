@@ -3,8 +3,8 @@
 ### Xlog
 ##### appender.h
 ```cpp
-void appender_open(TAppenderMode _mode, const char* _dir, const char* _nameprefix);
-void appender_open_with_cache(TAppenderMode _mode, const std::string& _cachedir, const std::string& _logdir, const char* _nameprefix);
+void appender_open(TAppenderMode _mode, const char* _dir, const char* _nameprefix, const char* _pub_key);
+void appender_open_with_cache(TAppenderMode _mode, const std::string& _cachedir, const std::string& _logdir, const char* _nameprefix, const char* _pub_key);
 
 ```
 
@@ -18,6 +18,8 @@ _cachedir : 缓存目录，当 \_logdir 不可写时候会写进这个目录，�
 _logdir : 日志写入目录，请给单独的目录，除了日志文件不要把其他文件放入该目录，不然可能会被日志的自动清理功能清理掉。
 
 \_nameprefix : 日志文件名的前缀，例如该值为TEST，生成的文件名为：TEST_20170102.xlog。
+
+\_pub_key : 加密所用的 pub_key，具体可参考 Xlog 加密指引。
 
 ```cpp
 appender_close();

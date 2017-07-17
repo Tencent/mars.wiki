@@ -44,7 +44,7 @@ appender_set_console_log(true);
 xlogger_SetLevel(kLevelInfo);
 appender_set_console_log(false);
 #endif
-appender_open(kAppednerAsync, [logPath UTF8String], "Test");
+appender_open(kAppednerAsync, [logPath UTF8String], "Test", PUB_KEY);
 ```
 在 applicationWillTerminate 函数中反初始化：
 
