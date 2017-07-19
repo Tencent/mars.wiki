@@ -1,4 +1,4 @@
-## 注意，如果不想使用加密模块或者环境配置不成功，public key 参数设置为空字符即可，解密脚本使用 decode_mars_nocrypt_log_file.py, 但这样日志会只压缩不加密。
+## 注意，如果不想使用加密模块或者环境配置不成功，public key 参数设置为空字符即可，解密脚本使用 [decode_mars_nocrypt_log_file.py](https://github.com/Tencent/mars/blob/master/mars/log/crypt/decode_mars_nocrypt_log_file.py), 但这样日志会只压缩不加密。
 ------------------
 在这之前先确保自己机器安装了python2.7x的版本
 ### Windows
@@ -28,6 +28,6 @@
 
 
 在 mars\log\crypt 下执行``` python gen_key.py``` 如果能生成成功则表示配置成功。
-``` python gen_key.py```会生成private key 和public key,把pulic key作为appender_open 函数参数设置进去，private key务必保存在安全的位置，防止泄露。并把这两个key设置到 mars\log\crypt 中 decode_mars_crypt_log_file.py 脚本中。
+``` python gen_key.py```会生成private key 和public key,把pulic key作为appender_open 函数参数设置进去，private key务必保存在安全的位置，防止泄露。并把这两个key设置到 mars\log\crypt 中 [decode_mars_crypt_log_file.py](https://github.com/Tencent/mars/blob/master/mars/log/crypt/decode_mars_crypt_log_file.py)脚本中。
 
 如果遇到 error: unpack requires a string argument of length 8。 请试着把python版本换成2.7.10以后的版本，但注意还是2.7x版本。
