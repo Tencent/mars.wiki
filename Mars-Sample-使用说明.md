@@ -122,3 +122,10 @@ std::vector<std::string> StnCallBack::OnNewDns(const std::string& _host) {
 
 
 推荐方法二
+
+## Windows Sample
+
+进入mars源码目录下samples/Windows，选择Sample.sln启动，默认使用`marsopen.cn`服务，若使用本地Server，全局搜索marsopen.cn，替换为127.0.0.1，删除stn_callback.cpp中的
+```cpp
+	vector.push_back("118.89.24.72");
+```
