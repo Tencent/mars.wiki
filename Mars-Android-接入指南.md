@@ -7,7 +7,7 @@ gradle 接入使用的日志加密算法是不加密的，长连接短连接加�
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-core:1.1.9'
+    compile 'com.tencent.mars:mars-core:1.2.0'
 }
 ```
 
