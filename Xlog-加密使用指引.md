@@ -1,4 +1,6 @@
-## 注意，如果不想使用加密模块或者环境配置不成功，public key 参数设置为空字符即可，解密脚本使用 [decode_mars_nocrypt_log_file.py](https://github.com/Tencent/mars/blob/master/mars/log/crypt/decode_mars_nocrypt_log_file.py), 但这样日志会只压缩不加密。
+## 注意
+1. 如果不想使用加密模块或者环境配置不成功，public key 参数设置为空字符即可，解密脚本使用 [decode_mars_nocrypt_log_file.py](https://github.com/Tencent/mars/blob/master/mars/log/crypt/decode_mars_nocrypt_log_file.py), 但这样日志会只压缩不加密。
+2. 同步日志考虑到效率问题，不使用加密。也不建议给线上用户开启同步日志，推荐所有 release 版本异步模式日志。
 ------------------
 在这之前先确保自己机器安装了python2.7x的版本
 ### Windows
