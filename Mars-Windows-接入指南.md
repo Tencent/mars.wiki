@@ -28,18 +28,17 @@ python build_for_win32.py
 推荐在 main 函数里初始化：
 
 ```cpp
-std::string logPath = ""; //use your log path
+std::string logPath = "Log"; //use your log path
 std::string pubKey = ""; //use you pubkey for log encrypt
 
-// init xlog
-#if DEBUG
+#if _DEBUG
 xlogger_SetLevel(kLevelDebug);
 appender_set_console_log(true);
 #else
 xlogger_SetLevel(kLevelInfo);
 appender_set_console_log(false);
 #endif
-appender_open(kAppednerAsync, logPath.c_str(), "Test", pubKey.c_str());
+appender_open(kAppednerAsync, logPath.c_str(), "Sample", pubKey.c_str());
 ```
 在程序退出时反初始化：
 
