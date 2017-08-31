@@ -12,14 +12,14 @@ xlog 的具体实现可以参考[微信终端跨平台组件 Mars 系列（一�
 
 所以结构体中有四部分是不能去除的：magic start、length、log、magic end。其他部分可以根据需要增减。
 
-日志默认是提供 ecdh +tea的混合加密算法，具体使用方法见 Xlog 加密指引。如果你只是想更改加密算法的话，只需要修改两个函数：
+日志默认是提供 ecdh +tea的混合加密算法，具体使用方法见 Xlog 加密指引。如果你只是想更改加密算法的话，只需要修改两个函数(注意，老版本是需要单独把log_crypt.h和log_crypt.cc文件单独复制到上层代码里实现。最新版本已经不需要这么做)：
 
 ```cpp
 void CryptSyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);
 void CryptAsyncLog(const char* const _log_data, size_t _input_len, char* _output, size_t& _output_len);
 ```
 
-自定义加密算法后，一定要修改解密 xlo g的 python 脚本。修改python的解压逻辑需要注意：因为日志是先压缩后再让你重定义加密的，所以解密脚本中需要先解密再解压，而且需要注意解密脚本中有两种类型：同步日志和异步日志，注意和你的加密算法对应上。
+自定义加密算法后，一定要修改解密 xlog 的 python 脚本。修改python的解压逻辑需要注意：因为日志是先压缩后再让你重定义加密的，所以解密脚本中需要先解密再解压，而且需要注意解密脚本中有两种类型：同步日志和异步日志，注意和你的加密算法对应上。
 
 ## 自定义长连加解包
 长连的加包是在 Req2Buf 之后进行的，也即长连的 body 是 Req2Buf 得到的数据，长连的头部是加包上去的。加解包自定义实现可以在这两个函数中进行实现：
