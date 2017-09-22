@@ -34,7 +34,7 @@ Xlog 是可以独立使用的，SDT 暂时不可以单独使用。SDT的自动�
 
 ### Xlog 文件怎么查看？
 
-如果没有修改相关逻辑，使用的默认实现的话，解压脚本在[log/crypt/decode_mars_log_file.py](https://github.com/Tencent/mars/tree/master/mars/log/crypt)
+参看[Xlog-加密使用指引](https://github.com/Tencent/mars/wiki/Xlog-%E5%8A%A0%E5%AF%86%E4%BD%BF%E7%94%A8%E6%8C%87%E5%BC%95)
 
 ### Xlog 目录下存放的 mmap2 文件有什么用?
 mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在以 xlog 为后缀的文件中。
