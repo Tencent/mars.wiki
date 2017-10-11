@@ -78,6 +78,14 @@ Enter menu:
 ## <a name='call'>使用</a>
 
 ### xlog
+注意如果只想使用 xlog 不想使用 mars 的其他组件可以选择：
+在 app 的 gradle 文件 app/build.gradle，添加 xlog 的库依赖:
+
+```xml
+dependencies {
+    compile 'com.tencent.mars:mars-xlog:1.0.5'
+}
+```
 **不管是 mars-core 还是 mars-wrapper 或者是进行的本地编译，使用 xlog 的方式都是一样的。**  
 推荐在 程序启动时加载 xlog：
 
