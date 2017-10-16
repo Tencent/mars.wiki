@@ -47,9 +47,6 @@ Enter menu:
 |libs/|最终编译生成的 mars 的动态库，也是发布用的库。|
 |obj/|和 libs/ 里动态库相对应的符号信息，如果发布用了 libs/ 下面的库，此目录应永久备份。以防查问题时后续 ndk-stack 或者 addr2line 使用。|
 |src/|使用 mars 所需要的 Java 文件。|
-|jni/log_crypt.cc.rewriteme|日志可扩展部分，使用前先改名为 log_crypt.cc，如若想自己实现日志加密等逻辑，重写该文件。|
-|jni/log_crypt.h|编译 log_crypt.cc 需要使用的头文件，请勿修改。|
-|jni/decode\_mars\_log\_file.py.rewriteme|日志解密脚本，使用前请先改名为 decode_mars_log_file.py 然后根据日志加密算法进行修改。如若没有修改过 log_crypt.cc，该脚本也不用修改。
 |jni/longlink_packer.cc.rewriteme|长连接协议可扩展部分，使用前请先改名为 longlink_packer.cc，如若想自定义长连接包头以及加解包，重写该文件。|
 |jni/longlink_packer.h|编译 longlink_packer.cc 需要使用的头文件，请勿修改。|
 |jni/shortlink_packer.cc.rewriteme|短连接协议可扩展部分，使用前请先改名为 shortlink_packer.cc，如若想自定义短连接包头(HTTP Head)，重写该文件。|
