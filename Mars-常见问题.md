@@ -58,9 +58,9 @@ release版本下是否混淆了代码，如果混淆了把mars相关的代码kee
 ```
 或
 ```
--keep class com.tencent.mars.xlog.** { ; }
--keep class com.tencent.mars.comm.* { ; }
--keep class com.tencent.mars.app.* { ; }
+-keep class com.tencent.mars.xlog.** { *; }
+-keep class com.tencent.mars.comm.* { *; }
+-keep class com.tencent.mars.app.* { *; }
 -keep class com.tencent.mars.stn.* {*;}
 ```
 
