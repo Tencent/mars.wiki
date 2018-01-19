@@ -62,11 +62,12 @@ ps aux|grep gradle
 打开mars源码目录下samples/android/build.gradle，待gradle sync完成，直接启动即可。
 
 若开发者使用本地Server服务，有多种方法可供选择：
+
 方法一、修改替换云服务域名`marsopen.cn`的NewDNS解析(MarsServiceStub.java)：
 
 ```java
 {
-	@Override
+    @Override
     public String[] onNewDns(String host) {
         return new String[]{
                 "118.89.24.72"
@@ -79,7 +80,9 @@ ps aux|grep gradle
 
 方法二、全局搜索marsopen.cn，修改替换为localhost
 
-推荐方法二
+强烈推荐方法二
+
+__把手机连接到电脑上或者打开模拟器，运行adb reverse tcp:8080 tcp:8080 把手机或者模拟器的端口映射到电脑上, 需要注意的Android 5.0及以上才支持 adb reverse__
 
 启动Android Sample后进入会话列表界面：
 
