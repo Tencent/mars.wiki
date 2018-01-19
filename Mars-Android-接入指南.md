@@ -15,7 +15,7 @@ dependencies {
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-wrapper:1.1.7'
+    compile 'com.tencent.mars:mars-wrapper:1.1.8'
 }
 ```
 接着就可以[使用](#call)了
