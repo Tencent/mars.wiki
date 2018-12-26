@@ -32,4 +32,14 @@
 在 mars\log\crypt 下执行``` python gen_key.py``` 如果能生成成功则表示配置成功。
 ``` python gen_key.py```会生成private key 和public key,把pulic key作为appender_open 函数参数设置进去，private key务必保存在安全的位置，防止泄露。并把这两个key设置到 mars\log\crypt 中 [decode_mars_crypt_log_file.py](https://github.com/Tencent/mars/blob/master/mars/log/crypt/decode_mars_crypt_log_file.py)脚本中。
 
-如果遇到 error: unpack requires a string argument of length 8。 请试着把python版本换成2.7.10以后的版本，但注意还是2.7x版本。
+### 常见问题
+1. 如果遇到 error: unpack requires a string argument of length 8。 请试着把python版本换成2.7.10以后的版本，但注意还是2.7x版本。
+
+2. 来自 [yaowenqiang issue 的提醒](https://github.com/Tencent/mars/issues/501):
+pyelliptic1.5.7 不支持 openssl 1.1 版本，会报以下错误：
+    > AttributeError: /usr/lib/x86_64-linux-gnu/libcrypto.so.1.1: undefined symbol: ECDH_OpenSSL
+
+     可以安装下面这个打补丁的版本
+
+    > pip install https://github.com/mfranciszkiewicz/pyelliptic/archive/1.5.10.tar.gz#egg=pyelliptic
+
