@@ -1,5 +1,5 @@
 ## gradle 接入
-gradle 接入使用的日志加密算法是不加密的，长连接短连接加解包也是默认的，如需自定义请参考[本地编译](#local_compile)。__注意 gradle接入因为考虑依赖包体积的大小，只提供了 armeabi 和 x86_64两种 CPU 架构的 so， 如果你使用的其他 so 有其他架构的，务必不要使用 gradle 依赖，参考[本地编译](#local_compile) 编出你需要的 so,否则会报 ```Couldn’t find  “xxxx.so”```的错误__
+gradle 接入使用的日志加密算法是不加密的，长连接短连接加解包也是默认的，如需自定义请参考[本地编译](#local_compile)。__注意 gradle接入因为考虑依赖包体积的大小，只提供了 armeabi 和 x86_64 两种 CPU 架构的 so， 如果你使用的其他 so 有其他架构的，务必不要使用 gradle 依赖，参考[本地编译](#local_compile) 编出你需要的 so,否则会报 ```Couldn’t find  “xxxx.so”```的错误__
 
 目前 gradle 接入支持两种方式：mars-core 和 mars-wrapper。只是做个 sample 的话建议可以使用 mars-wrapper， 但是如果在实际 App 中使用 mars，建议使用 mars-core 或[本地编译](#local_compile)
 
@@ -22,7 +22,12 @@ dependencies {
 
 
 ## <a name="local_compile">本地编译</a>
-所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries), 运行编译脚本之前也必须cd到此目录，在当前目录下运行。
+
+### 环境
+安装 cmake 以及 python2.7， 以及下载 ndk-r16b，并配置环境变量 NDK_ROOT 指向 ndk 路径
+
+### 编译
+所有的编译脚本都在[mars/mars 目录](https://github.com/Tencent/mars/tree/master/mars/), 运行编译脚本之前也必须cd到此目录，在当前目录下运行。
 ```python
 python build_android.py
 ```
@@ -30,13 +35,12 @@ python build_android.py
 
 ```
 Enter menu:
-1. build mars shared libs.
-2. build mars static libs.
-3. build xlog static libs.
-4. build xlog shared libs.
-5. exit.
+1. Clean && build mars.
+2. Build incrementally mars.
+3. Clean && build xlog.
+4. Exit
 ```
-**注意如果遇到：error: unknown warning option '-Wclobbered'; did you mean '-Wconsumed'? 类似的错误，请换用ndk-r11c的版本编译。**
+
 如需要[自定义日志加密算法或者长短连协议加解包](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)，请选择```static libs```选项，即 2 和 3。选项 1 和 2 输出结果全部在 mars\_android\_sdk 目录中，3 和 4 输出结果全部在 mars\_xlog\_sdk 目录中。
 
 用选项 1 做范例。mars\_android\_sdk 中编译后的输出文件详细介绍如下：
@@ -89,7 +93,7 @@ dependencies {
 推荐在 程序启动时加载 xlog：
 
 ```java
-System.loadLibrary("stlport_shared");
+System.loadLibrary("c++_shared");
 System.loadLibrary("marsxlog");
 
 ```

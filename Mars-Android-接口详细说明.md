@@ -3,7 +3,7 @@
 ### Xlog
 ##### Xlog.java
 ```java
-public static native void appenderOpen(int level, int mode, String cacheDir, String logDir, String nameprefix, String pubkey);
+public static native void appenderOpen(int level, int mode, String cacheDir, String logDir, String nameprefix, int  cacheDays, String pubkey);
 ```
 
 初始化日志需要调用的接口。  
@@ -17,6 +17,8 @@ cacheDir : 缓存目录，当 logDir 不可写时候会写进这个目录，可�
 logDir : 日志写入目录，请给单独的目录，除了日志文件不要把其他文件放入该目录，不然可能会被日志的自动清理功能清理掉。
 
 nameprefix : 日志文件名的前缀，例如该值为TEST，生成的文件名为：TEST_20170102.xlog。
+
+cacheDays : 一般情况下填0即可。非0表示会在 _cachedir 目录下存放几天的日志。
 
 pubkey : 加密所用的 pub_key，具体可参考 Xlog 加密指引。
 

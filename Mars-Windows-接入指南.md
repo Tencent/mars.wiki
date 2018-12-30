@@ -1,10 +1,10 @@
 所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
 ## 编译
 编译环境：
-    安装Visual Studio 2015
+​    安装Visual Studio 2015、cmake、python2.7
 编译：
 ```python
-python build_for_win32.py
+python build_windows.py
 ```
 编译成功后，输出文件详细介绍如下：
 
@@ -13,8 +13,6 @@ python build_for_win32.py
 |Debug/mars.lib|Debug版本静态库|
 |Release/mars.lib|Release版本静态库|
 |include|要包含的头文件|
-|log_crypt.cc.rewriteme|日志可扩展部分，使用前先改名为 log_crypt.cc，如若想自己实现日志加密等逻辑，重写该文件。|
-|log_crypt.h|编译 log_crypt.cc 需要使用的头文件，请勿修改。|
 |longlink_packer.cc.rewriteme|长连接协议可扩展部分，使用前请先改名为 longlink_packer.cc，如若想自定义长连接包头以及加解包，重写该文件。|
 |longlink_packer.h|编译 longlink_packer.cc 需要使用的头文件，请勿修改。|
 |stnproto_logic.h|longlink_packer.cc 中 SetClientVersion 函数的声明。如若删除 SetClientVersion 函数，请同时删除该文件。|

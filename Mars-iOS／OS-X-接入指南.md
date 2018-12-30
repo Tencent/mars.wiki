@@ -1,20 +1,25 @@
-所有的编译脚本都在[libraries目录](https://github.com/Tencent/mars/tree/master/mars/libraries)
+所有的编译脚本都在[mars/mars目录](https://github.com/Tencent/mars/tree/master/mars/mars)
+## 环境
+安装 cmake 和 XCode 以及 python2.7
 ## 编译
+
 ```python
-python build_apple.py
+python build_ios.py 
+```
+or
+```
+python build_osx.py
 ```
 编译成功后，输出文件详细介绍如下：
 
 |文件名|描述|
 | ------- | ------- |
-|mars.framework|mars framework|
-|log_crypt.cc.rewriteme|最新版本已不再需要|
-|log_crypt.h|最新版本已不再需要|
-|longlink_packer.cc.rewriteme|长连接协议可扩展部分，使用前请先改名为 longlink_packer.cc，如若想自定义长连接包头以及加解包，重写该文件。|
-|longlink_packer.h|编译 longlink_packer.cc 需要使用的头文件，请勿修改。|
-|stnproto_logic.h|longlink_packer.cc 中 SetClientVersion 函数的声明。如若删除 SetClientVersion 函数，请同时删除该文件。|
-|shortlink_packer.cc.rewriteme|短连接协议可扩展部分，使用前请先改名为 shortlink_packer.cc，如若想自定义短连接包头(HTTP Head)，重写该文件。|
-|shortlink_packer.h|编译 shortlink_packer.cc 需要使用的头文件，请勿修改。|
+|cmake_build/Darwin.out/mars.framework|mars framework|
+|libraries/mars_android_sdk/jni/longlink_packer.cc.rewriteme|长连接协议可扩展部分，使用前请先改名为 longlink_packer.cc，如若想自定义长连接包头以及加解包，重写该文件。|
+|libraries/mars_android_sdk/jni/longlink_packer.h|编译 longlink_packer.cc 需要使用的头文件，请勿修改。|
+|libraries/mars_android_sdk/jni/stnproto_logic.h|longlink_packer.cc 中 SetClientVersion 函数的声明。如若删除 SetClientVersion 函数，请同时删除该文件。|
+|libraries/mars_android_sdk/jni/shortlink_packer.cc.rewriteme|短连接协议可扩展部分，使用前请先改名为 shortlink_packer.cc，如若想自定义短连接包头(HTTP Head)，重写该文件。|
+|libraries/mars_android_sdk/jni/shortlink_packer.h|编译 shortlink_packer.cc 需要使用的头文件，请勿修改。|
 
 以下接入部分可参考 *mars/samples/iOS 和 mars/samples/Mac*。 强调：**所有直接调用 C/C++接口的 Objc 源文件必须是 .mm 后缀，不能是.m 后缀。**
 ## <a NAME="linker">链接</a>
@@ -162,10 +167,9 @@ github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 选好一个需要调试的分支后，Mars 源码调试就很简单了，这里以 iOS 调试为例，OS X 几乎方式一样。在调试之前建议先按照上述步骤中的[链接](#linker)(因为编译的时候需要这一步的头文件)部分编译通过。文字描述如下：
 
 1. 移除 "Link Binary With Libraries" 中的 mars.framework
-2. 把 Mars 的项目文件 "mars-open-iphone.xcodeproj" 拖到项目中，以子项目的方式存在
-3. 把 "libmars-open-iphone.a" 添加到 "Link Binary With Libraries" 中
-4. 把 "mars-open-iphone" 添加到 "Target Dependencies" 中
-5. 加断点，编译调试
+2. 通过```python build_ios.py``` 中的选项生成iOS项目，把项目文件 "cmake_build/mars.xcodeproj" 拖到项目中，以子项目的方式存在
+3. 把 相关.a 添加到 "Link Binary With Libraries" 中
+4. 加断点，编译调试
 
 ![](images/ios_debug.png)
 
