@@ -164,12 +164,12 @@ github/Mars 的默认分支为 master 分支，几个含义的含义分别是：
 
 关于 Mars 分支管理、issue 以及 pr 规范，请阅读 [Mars Contributing Guide](https://github.com/Tencent/mars/blob/master/CONTRIBUTING.md)。
 
-选好一个需要调试的分支后，Mars 源码调试就很简单了，这里以 iOS 调试为例，OS X 几乎方式一样。在调试之前建议先按照上述步骤中的[链接](#linker)(因为编译的时候需要这一步的头文件)部分编译通过。文字描述如下：
-
-1. 移除 "Link Binary With Libraries" 中的 mars.framework
-2. 通过```python build_ios.py``` 中的选项生成iOS项目，把项目文件 "cmake_build/mars.xcodeproj" 拖到项目中，以子项目的方式存在
-3. 把 相关.a 添加到 "Link Binary With Libraries" 中
-4. 加断点，编译调试
+选好一个需要调试的分支后，Mars 源码调试就很简单了，这里以 iOS 调试为例，OS X 几乎方式一样。文字描述如下：
+1. 先按照上述步骤中的[链接](#linker)(因为编译的时候需要这一步的头文件)部分编译通过
+2. 移除 "Link Binary With Libraries" 中的 mars.framework
+3. 通过```python build_ios.py``` 中的选项生成iOS项目，把项目文件 "cmake_build/mars.xcodeproj" 拖到项目中，以子项目的方式存在
+4. 把 相关.a 添加到 "Link Binary With Libraries" 中
+5. 加断点，编译调试
 
 ![](images/ios_debug.png)
 
