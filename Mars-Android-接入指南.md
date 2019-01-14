@@ -27,7 +27,7 @@ dependencies {
 安装 cmake 以及 python2.7， 以及下载 ndk-r16b，并配置环境变量 NDK_ROOT 指向 ndk 路径
 
 ### 编译
-所有的编译脚本都在[mars/mars 目录](https://github.com/Tencent/mars/tree/master/mars/), 运行编译脚本之前也必须cd到此目录，在当前目录下运行。
+所有的编译脚本都在[mars/mars 目录](https://github.com/Tencent/mars/tree/master/mars/), 运行编译脚本之前也必须cd到此目录，在当前目录下运行，默认是编译 armeabi 的，如果需要其他 CPU 架构，把编译脚本中的`archs = set(['armeabi'])`稍作修改即可。
 ```python
 python build_android.py
 ```
