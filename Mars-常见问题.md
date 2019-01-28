@@ -47,7 +47,7 @@ mmap2 文件为 Xlog 的缓存文件，不用关注，真正的日志内容在�
 每次启动时会删除过期文件，只保留十天内的日志文件(该值定义在[appender.cc](https://github.com/Tencent/mars/blob/master/mars/log/src/appender.cc)中的 kMaxLogAliveTime )，所以给 Xlog 的目录请使用单独目录，防止误删其他文件。目前不会根据文件大小进行清理。如若想自定义清理逻辑请自行更改[appender.cc](https://github.com/Tencent/mars/blob/master/mars/log/src/appender.cc)中的 __del_timeout_file 函数。
 #Android
 ### 执行 python build_android.py 编译错误
-先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r11c 以上，强烈建议使用 ndk-r11c(官方下载旧版本方法：下载最新版本的 url 中 ndk 版本号直接改为想要的版本号即可)。如若仍然不能解决，请联系我们。
+先区分是否是 python 的语法错误，如果是，请先确保 python 版本为2.7x, 如果是编译过程中的错误，请确保使用的 ndk 版本为 ndk-r16b 以上，强烈建议使用 ndk-r16b(官方下载旧版本方法：下载最新版本的 url 中 ndk 版本号直接改为想要的版本号即可)。如果你的平台是 Windows 系统，还需要安装 cygwin，并务必要安装其中的 make, gcc gdb。 然后把 cygwin 的 bin 目录配置到环境变量中的 PATH 中。如若仍然不能解决，请联系我们。
 
 ### Debug版本下没问题，release版本下报 java.lang.UnsatisfiedLinkError 
 release版本下是否混淆了代码，如果混淆了把mars相关的代码keep下：
