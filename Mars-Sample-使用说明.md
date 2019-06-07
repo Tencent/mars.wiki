@@ -79,12 +79,12 @@ ps aux|grep gradle
 
 强烈推荐方法二
 
-__把手机连接到电脑上或者打开模拟器，运行
+把手机连接到电脑上或者打开模拟器，运行
 ```
 adb reverse tcp:8080 tcp:8080
 adb reverse tcp:8081 tcp:8081
 ``` 
-把手机或者模拟器的端口映射到电脑上, 需要注意的Android 5.0及以上才支持 adb reverse__
+__把手机或者模拟器的端口映射到电脑上, 需要注意的Android 5.0及以上才支持 adb reverse__
 
 
 
