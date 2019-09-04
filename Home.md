@@ -45,9 +45,6 @@ Mars 是一个结合移动 App 所设计的基于 socket 层的解决方案，�
 [Mars 自定义扩展](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)  
 [Mars sample 使用说明](https://github.com/Tencent/mars/wiki/Mars-sample-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)  
 
-为了方便大家更容易的接入 Mars 或讨论相关技术，大家可加入 QQ 交流群 581426866。为了方便大家交流，入群请注明姓名与公司等信息。
-
-![group](wiki/images/group.png)
 ## 更多文章
 
 
