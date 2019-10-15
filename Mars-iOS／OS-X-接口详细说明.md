@@ -126,10 +126,11 @@ void SetCallback(Callback* const callback);
 设置 STN 的回调接口。
 
 ```cpp
-virtual bool MakesureAuthed() = 0;
+virtual bool MakesureAuthed(const std::string& _host) = 0;
 ```
 当 ```Task.need_authed = true``` 时，会回调该接口询问是否是登陆态，如若是返回 true，如若不是返回 false，并触发上层做登陆的相关逻辑。 注意：该接口会短时间内重复被调用，不要频繁触发登陆逻辑，建议加上登陆请求之间的间隔。
 
+host : 忽略此字段即可
 ```cpp
 virtual std::vector<std::string> OnNewDns(const std::string& host);
 ```
@@ -150,7 +151,7 @@ virtual void OnPush(uint64_t _channel_id, uint32_t _cmdid, uint32_t _taskid, con
 \_extend : 扩展字段，暂时忽略 
 
 ```cpp
-virtual bool Req2Buf(uint32_t _taskid, void* const _user_context, AutoBuffer& outbuffer, AutoBuffer& extend, int& error_code, const int channel_select) = 0;
+virtual bool Req2Buf(uint32_t _taskid, void* const _user_context, AutoBuffer& outbuffer, AutoBuffer& extend, int& error_code, const int channel_select, const std::string& host) = 0;
 ```
 要求上层对 Task 组包。
 
@@ -165,6 +166,8 @@ extend : 扩展字段，暂时忽略
 error_code : 返回的组包的错误码，Mars 用作打日志，不会根据该值做相关逻辑。 
 
 channel_select : 该 Task 所用的长连还是短连。
+
+host : 忽略此字段即可
 
 return : true 组包成功，false 组包失败。
 
