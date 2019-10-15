@@ -7,7 +7,7 @@ gradle 接入使用的日志加密算法是不加密的，长连接短连接加�
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-core:1.2.2'
+    compile 'com.tencent.mars:mars-core:1.2.3'
 }
 ```
 
@@ -15,7 +15,7 @@ dependencies {
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-wrapper:1.2.0'
+    compile 'com.tencent.mars:mars-wrapper:1.2.3'
 }
 ```
 接着就可以[使用](#call)了
@@ -88,7 +88,7 @@ Enter menu:
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-xlog:1.0.7'
+    compile 'com.tencent.mars:mars-xlog:1.2.3'
 }
 ```
 **不管是 mars-core 还是 mars-wrapper 或者是进行的本地编译，使用 xlog 的方式都是一样的。**  
