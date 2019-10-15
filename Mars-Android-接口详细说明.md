@@ -145,9 +145,10 @@ public static void setCallBack(ICallBack _callBack)
 设置 STN 的回调接口。
 
 ```java
-boolean makesureAuthed();
+boolean makesureAuthed(String host);
 ```
 当 ```Task.needAuthed = true``` 时，会回调该接口询问是否是登陆态，如若是返回 true，如若不是返回 false，并触发上层做登陆的相关逻辑。 注意：该接口会短时间内重复被调用，不要频繁触发登陆逻辑，建议加上登陆请求之间的间隔。
+host: 忽略此字段即可
 
 ```java
 String[] onNewDns(final String host);
@@ -167,7 +168,7 @@ cmdid : push 下来的消息的命令号。
 data : push 下来的数据。
 
 ```java
-boolean req2Buf(final int taskID, Object userContext, ByteArrayOutputStream reqBuffer, int[] errCode, int channelSelect);
+boolean req2Buf(final int taskID, Object userContext, ByteArrayOutputStream reqBuffer, int[] errCode, int channelSelect, String host);
 ```
 要求上层对 Task 组包
 
@@ -180,6 +181,7 @@ reqBuffer : 返回的组包好的数据。
 errCode : 返回的组包的错误码，Mars 用作打日志，不会根据该值做相关逻辑。 
 
 channelSelect : 该 Task 所用的长连还是短连。
+host : 忽略此字段即可
 
 return : true 组包成功，false 组包失败。
 
