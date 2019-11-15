@@ -1,4 +1,4 @@
-所有的编译脚本都在[mars/mars目录](https://github.com/Tencent/mars/tree/master/mars/mars)
+所有的编译脚本都在[mars/mars目录](https://github.com/Tencent/mars/tree/master/mars/mars), 目前脚本只生成 arm64 和 x86_64的库。
 ## 环境
 安装 cmake 和 XCode 以及 python2.7
 ## 编译
