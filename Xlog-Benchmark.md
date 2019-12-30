@@ -17,8 +17,8 @@
 ##### 测试时间：2016-12-31
 |&nbsp;|1w 条日志耗时|1w条日志大小|10w 条日志耗时|10w条日志大小|
 |----|-----|-----|-----|----|
-|iPhone 6 使用 xlog|115 ms|1.9 M|1155 ms|19 M|
-|iPhone 6 使用 log4cpp|329 ms|1.4 M|3252 ms|13.8 M|
+|iPhone 6s 使用 xlog|115 ms|1.9 M|1155 ms|19 M|
+|iPhone 6s 使用 log4cpp|329 ms|1.4 M|3252 ms|13.8 M|
 |HUAWEI MATE 8 使用 xlog|452 ms|1.5 M|4685 ms|15.4 M|
 |HUAWEI MATE 8 使用 log4cpp|581 ms|1.38 M|6249 ms|13.8 M|
 |SAMSUNG GT-I9500 使用 xlog|1130 ms|1.5 M|13997 ms|19.5 M|
@@ -30,8 +30,8 @@
   
 |&nbsp;|1w 条日志耗时|1w条日志大小|10w 条日志耗时|10w条日志大小| init 耗时|
 |----|-----|-----|-----|----|----|
-|iPhone 6 使用 xlog|116 ms|1.9 M|1127 ms|19 M|10 ms|
-|iPhone 6 使用 log4cpp|486 ms|1.4 M|4867 ms|13.8 M|2 ms|
+|iPhone 6s 使用 xlog|116 ms|1.9 M|1127 ms|19 M|10 ms|
+|iPhone 6s 使用 log4cpp|486 ms|1.4 M|4867 ms|13.8 M|2 ms|
 |HUAWEI MATE 8 使用 xlog|437 ms|1.6 M|4303 ms|16.1 M| 1 ms
 |HUAWEI MATE 8 使用 log4cpp|588 ms|1.45 M|5981 ms|14.5 M| 1 ms
 |SAMSUNG GT-I9500 使用 xlog|机器损坏|-|-|-|-|
@@ -52,8 +52,8 @@
 
 |&nbsp;|1w 条日志耗时|1w条日志大小|10w 条日志耗时|10w条日志大小|
 |----|-----|-----|----|---|
-|iPhone 6 使用 xlog|420 ms|955 K|4175 ms|9.3 M|
-|iPhone 6 使用 log4cpp|331 ms|1.4 M|3236 ms|13.8 M|
+|iPhone 6s 使用 xlog|420 ms|955 K|4175 ms|9.3 M|
+|iPhone 6s 使用 log4cpp|331 ms|1.4 M|3236 ms|13.8 M|
 |HUAWEI MATE 8 使用 xlog|755 ms|1 M|7585 ms|10 M|
 |HUAWEI MATE 8 使用 log4cpp|606 ms|1.4 M|6356 ms|14 M|
 |SAMSUNG GT-I9500 使用 xlog|1972 ms|1 M|18489 ms|10.4 M|
@@ -65,8 +65,8 @@
 
 |&nbsp;|1w 条日志耗时|1w条日志大小|10w 条日志耗时|10w条日志大小|init 耗时|
 |----|-----|-----|----|---|---|
-|iPhone 6 使用 xlog|430 ms|956 K|4348 ms|9.3 M|19 ms|
-|iPhone 6 使用 log4cpp|487 ms|1.4 M|4892 ms|13.8 M|2 ms|
+|iPhone 6s 使用 xlog|430 ms|956 K|4348 ms|9.3 M|19 ms|
+|iPhone 6s 使用 log4cpp|487 ms|1.4 M|4892 ms|13.8 M|2 ms|
 |HUAWEI MATE 8 使用 xlog|753 ms|1 M|7593 ms|10 M|5 ms|
 |HUAWEI MATE 8 使用 log4cpp|596 ms|1.4 M|5988 ms|14 M|2 ms|
 |SAMSUNG GT-I9500 使用 xlog|机器损坏|-|-|-|-|
