@@ -21,7 +21,7 @@ python build_osx.py
 |libraries/mars_android_sdk/jni/shortlink_packer.cc.rewriteme|短连接协议可扩展部分，使用前请先改名为 shortlink_packer.cc，如若想自定义短连接包头(HTTP Head)，重写该文件。|
 |libraries/mars_android_sdk/jni/shortlink_packer.h|编译 shortlink_packer.cc 需要使用的头文件，请勿修改。|
 
-以下接入部分可参考 *mars/samples/iOS 和 mars/samples/Mac*。 强调：**所有直接调用 C/C++接口的 Objc 源文件必须是 .mm 后缀，不能是.m 后缀。**
+以下接入部分可参考 *mars/samples/iOS 和 mars/samples/Mac*。 强调：**所有直接调用 C/C++接口的 Objc 源文件必须是 .mm 后缀，不能是.m 后缀。** **默认是关闭 bitcode 的，如需打开请自行build_ios.py/build_osx.py 中的 IOS_BUILD_SIMULATOR_CMD和IOS_BUILD_OS_CMD 中的-DENABLE_BITCODE=1**
 ## <a NAME="linker">链接</a>
 ![](images/apple_linker.png)
 
