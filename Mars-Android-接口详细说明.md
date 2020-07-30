@@ -3,7 +3,19 @@
 ### Xlog
 ##### Xlog.java
 ```java
-public static native void appenderOpen(int level, int mode, String cacheDir, String logDir, String nameprefix, int  cacheDays, String pubkey);
+public static native void appenderOpen(Xlog.XLogConfig config);
+```
+```cpp
+struct XLogConfig{
+    TAppenderMode mode_ = kAppednerAsync;
+    std::string logdir_;
+    std::string nameprefix_;
+    std::string pub_key_;
+    TCompressMode compress_mode_ = kZlib;
+    int compress_level_ = 0;
+    std::string cachedir_;
+    int cache_days_ = 0;
+};
 ```
 
 初始化日志需要调用的接口。  
@@ -21,6 +33,10 @@ nameprefix : 日志文件名的前缀，例如该值为TEST，生成的文件名
 cacheDays : 一般情况下填0即可。非0表示会在 _cachedir 目录下存放几天的日志。
 
 pubkey : 加密所用的 pub_key，具体可参考 Xlog 加密指引。
+
+compress_mode_ : 压缩模式，有 Zlib 和 Zstd 两种，默认使用Zlib。
+
+compress_level_ : 压缩级别，使用 Zstd 需要设置压缩级别，为1-9，数字越大，压缩率越高。 
 
 ```java
 public static native void setConsoleLogOpen(boolean isOpen);

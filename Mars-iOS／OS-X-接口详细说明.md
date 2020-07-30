@@ -3,25 +3,38 @@
 ### Xlog
 ##### appender.h
 ```cpp
-void appender_open(TAppenderMode _mode, const char* _dir, const char* _nameprefix, int _cache_days, const char* _pub_key);
-void appender_open_with_cache(TAppenderMode _mode, const std::string& _cachedir, const std::string& _logdir, const char* _nameprefix, int _cache_days, const char* _pub_key);
+void appender_open(const XLogConfig& _config);
 
+struct XLogConfig{
+    TAppenderMode mode_ = kAppednerAsync;
+    std::string logdir_;
+    std::string nameprefix_;
+    std::string pub_key_;
+    TCompressMode compress_mode_ = kZlib;
+    int compress_level_ = 0;
+    std::string cachedir_;
+    int cache_days_ = 0;
+};
 ```
 
 初始化日志需要调用的接口。  
 
 
-_mode : 文件写入模式，分异步和同步，变量定义见 appender.h 里 kAppednerXX， Release版本一定要用 kAppednerAsync， Debug 版本两个都可以，但是使用 kAppednerSync 可能会有卡顿。
+mode_ : 文件写入模式，分异步和同步，变量定义见 appender.h 里 kAppednerXX， Release版本一定要用 kAppednerAsync， Debug 版本两个都可以，但是使用 kAppednerSync 可能会有卡顿。
 
-_cachedir : 缓存目录，当 \_logdir 不可写时候会写进这个目录，可选项，不选用请给 ""， Apple 系平台建议给 ""。
+cachedir_ : 缓存目录，当 \logdir_ 不可写时候会写进这个目录，可选项，不选用请给 ""， Apple 系平台建议给 ""。
 
-_logdir : 日志写入目录，请给单独的目录，除了日志文件不要把其他文件放入该目录，不然可能会被日志的自动清理功能清理掉。
+logdir_ : 日志写入目录，请给单独的目录，除了日志文件不要把其他文件放入该目录，不然可能会被日志的自动清理功能清理掉。
 
-\_nameprefix : 日志文件名的前缀，例如该值为TEST，生成的文件名为：TEST_20170102.xlog。
+\nameprefix_ : 日志文件名的前缀，例如该值为TEST，生成的文件名为：TEST_20170102.xlog。
 
-_cache_days : 一般情况下填0即可。非0表示会在 _cachedir 目录下存放几天的日志
+cache_days_ : 一般情况下填0即可。非0表示会在 _cachedir 目录下存放几天的日志
 
-\_pub_key : 加密所用的 pub_key，具体可参考 Xlog 加密指引。
+\pub_key_ : 加密所用的 pub_key，具体可参考 Xlog 加密指引。
+
+compress_mode_ : 压缩模式，有 Zlib 和 Zstd 两种，默认使用Zlib。
+
+compress_level_ : 压缩级别，使用 Zstd 需要设置压缩级别，为1-9，数字越大，压缩率越高。 
 
 ```cpp
 appender_close();

@@ -7,7 +7,7 @@ gradle 接入使用的日志加密算法是不加密的，长连接短连接加�
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-core:1.2.3'
+    compile 'com.tencent.mars:mars-core:1.2.4'
 }
 ```
 
@@ -15,7 +15,7 @@ dependencies {
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-wrapper:1.2.3'
+    compile 'com.tencent.mars:mars-wrapper:1.2.4'
 }
 ```
 接着就可以[使用](#call)了
@@ -111,15 +111,23 @@ final String logPath = SDCARD + "/marssample/log";
 final String cachePath = this.getFilesDir() + "/xlog"
 
 //init xlog
+Xlog.XLogConfig logConfig = new Xlog.XLogConfig();
+logConfig.mode = Xlog.AppednerModeAsync;
+logConfig.logdir = logPath;
+logConfig.nameprefix = logFileName;
+logConfig.pubkey = "";
+logConfig.compressmode = Xlog.ZLIB_MODE;
+logConfig.compresslevel = 0;
+logConfig.cachedir = "";
+logConfig.cachedays = 0;
 if (BuildConfig.DEBUG) {
-    Xlog.appenderOpen(Xlog.LEVEL_DEBUG, Xlog.AppednerModeAsync, cachePath, logPath, "MarsSample", 0, PUB_KEY);
+    logConfig.level = Xlog.LEVEL_VERBOSE;
     Xlog.setConsoleLogOpen(true);
-
 } else {
-    Xlog.appenderOpen(Xlog.LEVEL_INFO, Xlog.AppednerModeAsync, cachePath, logPath, "MarsSample", 0, PUB_KEY);
+    logConfig.level = Xlog.LEVEL_INFO;
     Xlog.setConsoleLogOpen(false);
 }
-
+Xlog.appenderOpen(logConfig);
 Log.setLogImp(new Xlog());
 
 ```
