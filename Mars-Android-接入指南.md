@@ -7,7 +7,7 @@ gradle 接入使用的日志加密算法是不加密的，长连接短连接加�
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-core:1.2.4'
+    compile 'com.tencent.mars:mars-core:1.2.5'
 }
 ```
 
@@ -15,7 +15,7 @@ dependencies {
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-wrapper:1.2.4'
+    compile 'com.tencent.mars:mars-wrapper:1.2.5'
 }
 ```
 接着就可以[使用](#call)了
@@ -90,7 +90,7 @@ Enter menu:
 
 ```xml
 dependencies {
-    compile 'com.tencent.mars:mars-xlog:1.2.3'
+    compile 'com.tencent.mars:mars-xlog:1.2.5'
 }
 ```
 **不管是 mars-core 还是 mars-wrapper 或者是进行的本地编译，使用 xlog 的方式都是一样的。**  
@@ -111,24 +111,16 @@ final String logPath = SDCARD + "/marssample/log";
 final String cachePath = this.getFilesDir() + "/xlog"
 
 //init xlog
-Xlog.XLogConfig logConfig = new Xlog.XLogConfig();
-logConfig.mode = Xlog.AppednerModeAsync;
-logConfig.logdir = logPath;
-logConfig.nameprefix = logFileName;
-logConfig.pubkey = "";
-logConfig.compressmode = Xlog.ZLIB_MODE;
-logConfig.compresslevel = 0;
-logConfig.cachedir = "";
-logConfig.cachedays = 0;
+Xlog xlog = new Xlog();
+Log.setLogImp(xlog);
+
 if (BuildConfig.DEBUG) {
-    logConfig.level = Xlog.LEVEL_VERBOSE;
-    Xlog.setConsoleLogOpen(true);
+    Log.setConsoleLogOpen(true);
+  	Log.appenderOpen(Xlog.LEVEL_DEBUG, Xlog.AppednerModeAsync, "", logPath, logFileName, 0);
 } else {
-    logConfig.level = Xlog.LEVEL_INFO;
-    Xlog.setConsoleLogOpen(false);
+    Log.setConsoleLogOpen(false);
+  	Log.appenderOpen(Xlog.LEVEL_INFO, Xlog.AppednerModeAsync, "", logPath, logFileName, 0);
 }
-Xlog.appenderOpen(logConfig);
-Log.setLogImp(new Xlog());
 
 ```
 在 程序退出时反初始化：
