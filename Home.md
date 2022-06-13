@@ -45,6 +45,9 @@ Mars 是一个结合移动 App 所设计的基于 socket 层的解决方案，�
 [Mars 自定义扩展](https://github.com/Tencent/mars/wiki/Mars-%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A9%E5%B1%95)  
 [Mars sample 使用说明](https://github.com/Tencent/mars/wiki/Mars-sample-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)  
 
+## Mars 获取的信息
+Mars 在运行时只获取必要的信息以保证在不同的设备上和不同的网络下正常运行，这些信息不涉及系统敏感权限和用户隐私相关的内容。同时 Mars 不含上报逻辑，即不会上报获取到的信息。有关 Mars 获取信息的类型及用途，请查看 [Mars SDK 个人信息保护规则](https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/L60iIjTc9G2A383f) 了解详情。
+
 ## 更多文章
 
 
